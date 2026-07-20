@@ -1,0 +1,603 @@
+@page "{id:int}"
+@model TradinProJournal.Pages.EditTradeModel
+
+@{
+    ViewData["Title"] = "Edit Trade";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                ✏️ Edit Trade
+            </h2>
+
+            <p class="text-muted mb-0">
+                Update your trade and improve your journal.
+            </p>
+
+        </div>
+
+        <div>
+
+            <a asp-page="/Dashboard"
+               class="btn btn-outline-primary">
+
+                Dashboard
+
+            </a>
+
+            <a asp-page="/TradeHistory"
+               class="btn btn-primary">
+
+                Trade History
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <form method="post"
+          enctype="multipart/form-data">
+
+        <input asp-for="Trade.Id" type="hidden" />
+        <input asp-for="Trade.UserId" type="hidden" />
+        <input asp-for="Trade.ScreenshotPath" type="hidden" />
+
+        <div class="row">
+
+            <!-- LEFT COLUMN -->
+
+            <div class="col-lg-6">
+
+                <div class="card shadow mb-4">
+
+                    <div class="card-header bg-primary text-white">
+
+                        <h5 class="mb-0">
+                            Basic Information
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.Pair"
+                                   class="form-label fw-bold">
+                                Pair
+                            </label>
+
+                            <input asp-for="Trade.Pair"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.Market"
+                                   class="form-label fw-bold">
+                                Market
+                            </label>
+
+                            <select asp-for="Trade.Market"
+                                    class="form-select">
+
+                                <option>Forex</option>
+                                <option>Crypto</option>
+                                <option>Stocks</option>
+                                <option>Indices</option>
+                                <option>Commodities</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.Direction"
+                                   class="form-label fw-bold">
+                                Direction
+                            </label>
+
+                            <select asp-for="Trade.Direction"
+                                    class="form-select">
+
+                                <option>BUY</option>
+                                <option>SELL</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.Strategy"
+                                   class="form-label fw-bold">
+                                Strategy
+                            </label>
+
+                            <input asp-for="Trade.Strategy"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.Setup"
+                                   class="form-label fw-bold">
+                                Setup
+                            </label>
+
+                            <input asp-for="Trade.Setup"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.Session"
+                                       class="form-label fw-bold">
+                                    Session
+                                </label>
+
+                                <select asp-for="Trade.Session"
+                                        class="form-select">
+
+                                    <option>London</option>
+                                    <option>New York</option>
+                                    <option>Tokyo</option>
+                                    <option>Sydney</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.Timeframe"
+                                       class="form-label fw-bold">
+                                    Timeframe
+                                </label>
+
+                                <select asp-for="Trade.Timeframe"
+                                        class="form-select">
+
+                                    <option>M1</option>
+                                    <option>M5</option>
+                                    <option>M15</option>
+                                    <option>M30</option>
+                                    <option>H1</option>
+                                    <option>H4</option>
+                                    <option>D1</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.TradeDate"
+                                   class="form-label fw-bold">
+                                Trade Date
+                            </label>
+
+                            <input asp-for="Trade.TradeDate"
+                                   type="datetime-local"
+                                   class="form-control" />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+
+            <div class="col-lg-6">
+
+                <div class="card shadow mb-4">
+
+                    <div class="card-header bg-success text-white">
+
+                        <h5 class="mb-0">
+                            Trade Details
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.EntryPrice"
+                                       class="form-label fw-bold">
+                                    Entry Price
+                                </label>
+
+                                <input asp-for="Trade.EntryPrice"
+                                       id="EntryPrice"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.ExitPrice"
+                                       class="form-label fw-bold">
+                                    Exit Price
+                                </label>
+
+                                <input asp-for="Trade.ExitPrice"
+                                       id="ExitPrice"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.StopLoss"
+                                       class="form-label fw-bold">
+                                    Stop Loss
+                                </label>
+
+                                <input asp-for="Trade.StopLoss"
+                                       id="StopLoss"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.TakeProfit"
+                                       class="form-label fw-bold">
+                                    Take Profit
+                                </label>
+
+                                <input asp-for="Trade.TakeProfit"
+                                       id="TakeProfit"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.LotSize"
+                                       class="form-label fw-bold">
+                                    Lot Size
+                                </label>
+
+                                <input asp-for="Trade.LotSize"
+                                       id="LotSize"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.RiskPercent"
+                                       class="form-label fw-bold">
+                                    Risk %
+                                </label>
+
+                                <input asp-for="Trade.RiskPercent"
+                                       id="RiskPercent"
+                                       class="form-control" />
+
+                            </div>                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.RiskAmount"
+                                       class="form-label fw-bold">
+                                    Risk Amount
+                                </label>
+
+                                <input asp-for="Trade.RiskAmount"
+                                       id="RiskAmount"
+                                       class="form-control"
+                                       readonly />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.RRRatio"
+                                       class="form-label fw-bold">
+                                    Risk : Reward
+                                </label>
+
+                                <input asp-for="Trade.RRRatio"
+                                       id="RRRatio"
+                                       class="form-control"
+                                       readonly />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.Commission"
+                                       class="form-label fw-bold">
+                                    Commission
+                                </label>
+
+                                <input asp-for="Trade.Commission"
+                                       id="Commission"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.Swap"
+                                       class="form-label fw-bold">
+                                    Swap
+                                </label>
+
+                                <input asp-for="Trade.Swap"
+                                       id="Swap"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Trade.ProfitLoss"
+                                       class="form-label fw-bold">
+                                    Profit / Loss
+                                </label>
+
+                                <input asp-for="Trade.ProfitLoss"
+                                       id="ProfitLoss"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-bold">
+                                    Net Profit
+                                </label>
+
+                                <input id="NetProfit"
+                                       value="@Model.Trade.NetProfit"
+                                       class="form-control"
+                                       readonly />
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Psychology -->
+
+                <div class="card shadow mb-4">
+
+                    <div class="card-header bg-warning">
+                        Trading Psychology
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.Emotion"></label>
+
+                            <select asp-for="Trade.Emotion"
+                                    class="form-select">
+
+                                <option>Confident</option>
+                                <option>Calm</option>
+                                <option>Fear</option>
+                                <option>Greedy</option>
+                                <option>FOMO</option>
+                                <option>Revenge</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.ConfidenceLevel"></label>
+
+                            <input asp-for="Trade.ConfidenceLevel"
+                                   type="range"
+                                   min="1"
+                                   max="10"
+                                   class="form-range"/>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.DisciplineScore"></label>
+
+                            <input asp-for="Trade.DisciplineScore"
+                                   type="range"
+                                   min="1"
+                                   max="10"
+                                   class="form-range"/>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.Mistake"></label>
+
+                            <input asp-for="Trade.Mistake"
+                                   class="form-control"/>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Trade.LessonLearned"></label>
+
+                            <textarea asp-for="Trade.LessonLearned"
+                                      rows="3"
+                                      class="form-control"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Notes -->
+
+                <div class="card shadow mb-4">
+
+                    <div class="card-header bg-info text-white">
+                        Notes
+                    </div>
+
+                    <div class="card-body">
+
+                        <textarea asp-for="Trade.Notes"
+                                  rows="5"
+                                  class="form-control"></textarea>
+
+                        <br/>
+
+                        <input asp-for="Trade.Tags"
+                               class="form-control"
+                               placeholder="Tags"/>
+
+                    </div>
+
+                </div>
+
+                <!-- Screenshot -->
+
+                <div class="card shadow mb-4">
+
+                    <div class="card-header bg-secondary text-white">
+                        Screenshot
+                    </div>
+
+                    <div class="card-body text-center">
+
+                        @if (!string.IsNullOrEmpty(Model.Trade.ScreenshotPath))
+                        {
+                            <img src="@Model.Trade.ScreenshotPath"
+                                 id="previewImage"
+                                 class="img-fluid rounded shadow mb-3"
+                                 style="max-height:300px;" />
+                        }
+                        else
+                        {
+                            <img src="/images/no-image.png"
+                                 id="previewImage"
+                                 class="img-fluid rounded shadow mb-3"
+                                 style="max-height:300px;" />
+                        }
+
+                        <input type="file"
+                               id="Screenshot"
+                               name="Screenshot"
+                               accept="image/*"
+                               class="form-control"/>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mb-5">
+
+            <button type="submit"
+                    class="btn btn-success btn-lg">
+
+                💾 Save Changes
+
+            </button>
+
+            <a asp-page="/DeleteTrade"
+               asp-route-id="@Model.Trade.Id"
+               class="btn btn-danger btn-lg">
+
+                🗑 Delete
+
+            </a>
+
+            <a asp-page="/TradeHistory"
+               class="btn btn-secondary btn-lg">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts{
+
+<partial name="_ValidationScriptsPartial"/>
+
+<script>
+
+document.getElementById("Screenshot")
+?.addEventListener("change",function(e){
+
+const file=e.target.files[0];
+
+if(!file) return;
+
+const reader=new FileReader();
+
+reader.onload=function(x){
+
+document.getElementById("previewImage").src=x.target.result;
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+function calculateNet(){
+
+let profit=parseFloat(document.getElementById("ProfitLoss").value)||0;
+let commission=parseFloat(document.getElementById("Commission").value)||0;
+let swap=parseFloat(document.getElementById("Swap").value)||0;
+
+document.getElementById("NetProfit").value=
+(profit-commission-swap).toFixed(2);
+
+}
+
+["ProfitLoss","Commission","Swap"].forEach(function(id){
+
+document.getElementById(id)
+?.addEventListener("input",calculateNet);
+
+});
+
+calculateNet();
+
+</script>
+
+}

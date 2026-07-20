@@ -1,0 +1,185 @@
+@page
+@model TradinProJournal.Pages.Profile.EditModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h3 class="mb-0">
+                        <i class="bi bi-person-gear"></i>
+                        Edit Profile
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    <form method="post" enctype="multipart/form-data">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- Profile Picture -->
+
+                        <div class="text-center mb-4">
+
+                            <img src="@Model.CurrentUser.ProfileImage"
+                                 class="rounded-circle shadow"
+                                 style="width:160px;height:160px;object-fit:cover;" />
+
+                            <br />
+                            <br />
+
+                            <label asp-for="Input.ProfilePhoto"
+                                   class="form-label">
+                                Upload Profile Picture
+                            </label>
+
+                            <input asp-for="Input.ProfilePhoto"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Input.ProfilePhoto"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Input.FullName"
+                                   class="form-label"></label>
+
+                            <input asp-for="Input.FullName"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Input.FullName"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Country
+                            </label>
+
+                            <input asp-for="Input.Country"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Preferred Market
+                            </label>
+
+                            <select asp-for="Input.PreferredMarket"
+                                    class="form-select">
+
+                                <option>Forex</option>
+                                <option>Crypto</option>
+                                <option>Stocks</option>
+                                <option>Indices</option>
+                                <option>Commodities</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Currency
+                            </label>
+
+                            <select asp-for="Input.Currency"
+                                    class="form-select">
+
+                                <option>USD</option>
+                                <option>EUR</option>
+                                <option>GBP</option>
+                                <option>LKR</option>
+                                <option>JPY</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Theme
+                            </label>
+
+                            <select asp-for="Input.PreferredTheme"
+                                    class="form-select">
+
+                                <option>Light</option>
+                                <option>Dark</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label asp-for="Input.PhoneNumber"
+                                   class="form-label"></label>
+
+                            <input asp-for="Input.PhoneNumber"
+                                   class="form-control" />
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success">
+
+                            <i class="bi bi-check-circle"></i>
+
+                            Save Changes
+
+                        </button>
+
+                        <a asp-page="/Profile/Index"
+                           class="btn btn-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts{
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

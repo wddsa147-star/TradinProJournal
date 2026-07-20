@@ -1,0 +1,19 @@
+  Determining projects to restore...
+/workspaces/TradinProJournal/TradinProJournal/TradinProJournal.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+  All projects are up-to-date for restore.
+/workspaces/TradinProJournal/TradinProJournal/TradinProJournal.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+/workspaces/TradinProJournal/TradinProJournal/data/ApplicationDbContext.cs(1,37): error CS0234: The type or namespace name 'EntityFrameworkCore' does not exist in the namespace 'Microsoft.AspNetCore.Identity' (are you missing an assembly reference?) [/workspaces/TradinProJournal/TradinProJournal/TradinProJournal.csproj]
+/workspaces/TradinProJournal/TradinProJournal/data/ApplicationDbContext.cs(8,11): error CS0246: The type or namespace name 'IdentityDbContext<>' could not be found (are you missing a using directive or an assembly reference?) [/workspaces/TradinProJournal/TradinProJournal/TradinProJournal.csproj]
+/workspaces/TradinProJournal/TradinProJournal/data/ApplicationDbContext.cs(11,52): error CS0311: The type 'TradinProJournal.Data.ApplicationDbContext' cannot be used as type parameter 'TContext' in the generic type or method 'DbContextOptions<TContext>'. There is no implicit reference conversion from 'TradinProJournal.Data.ApplicationDbContext' to 'Microsoft.EntityFrameworkCore.DbContext'. [/workspaces/TradinProJournal/TradinProJournal/TradinProJournal.csproj]
+
+Build FAILED.
+
+/workspaces/TradinProJournal/TradinProJournal/TradinProJournal.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+/workspaces/TradinProJournal/TradinProJournal/TradinProJournal.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+/workspaces/TradinProJournal/TradinProJournal/data/ApplicationDbContext.cs(1,37): error CS0234: The type or namespace name 'EntityFrameworkCore' does not exist in the namespace 'Microsoft.AspNetCore.Identity' (are you missing an assembly reference?) [/workspaces/TradinProJournal/TradinProJournal/TradinProJournal.csproj]
+/workspaces/TradinProJournal/TradinProJournal/data/ApplicationDbContext.cs(8,11): error CS0246: The type or namespace name 'IdentityDbContext<>' could not be found (are you missing a using directive or an assembly reference?) [/workspaces/TradinProJournal/TradinProJournal/TradinProJournal.csproj]
+/workspaces/TradinProJournal/TradinProJournal/data/ApplicationDbContext.cs(11,52): error CS0311: The type 'TradinProJournal.Data.ApplicationDbContext' cannot be used as type parameter 'TContext' in the generic type or method 'DbContextOptions<TContext>'. There is no implicit reference conversion from 'TradinProJournal.Data.ApplicationDbContext' to 'Microsoft.EntityFrameworkCore.DbContext'. [/workspaces/TradinProJournal/TradinProJournal/TradinProJournal.csproj]
+    2 Warning(s)
+    3 Error(s)
+
+Time Elapsed 00:00:02.57

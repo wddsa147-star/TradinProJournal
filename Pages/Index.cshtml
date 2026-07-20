@@ -1,0 +1,94 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center">
+
+        <h1 class="display-4 fw-bold">
+            📈 TradinPro Journal
+        </h1>
+
+        <p class="lead">
+            Professional Forex & Indices Trading Journal
+        </p>
+
+        <hr />
+
+    </div>
+
+    <div class="row mt-5">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>📊 Dashboard</h3>
+
+                    <p>
+                        View your trading statistics and performance.
+                    </p>
+
+                    <a asp-page="/Dashboard" class="btn btn-primary">
+                        Open Dashboard
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>➕ Add Trade</h3>
+
+                    <p>
+                        Add a new Forex or Indices trade.
+                    </p>
+
+                    <a asp-page="/AddTrade" class="btn btn-success">
+                        Add Trade
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>📋 Trade History</h3>
+
+                    <p>
+                        View all saved trades.
+                    </p>
+
+                    <a asp-page="/TradeHistory" class="btn btn-dark">
+                        View History
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

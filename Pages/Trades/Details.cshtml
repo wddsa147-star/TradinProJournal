@@ -1,0 +1,1059 @@
+@page "{id:int}"
+@model TradinProJournal.Pages.Trades.DetailsModel
+
+@{
+    ViewData["Title"] = "Trade Details";
+}
+
+
+<div class="container-fluid">
+
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+
+        <div>
+
+            <h2>
+
+                <i class="bi bi-file-text"></i>
+                Trade Details
+
+            </h2>
+
+
+            <p class="text-muted">
+
+                Complete analysis of this trade
+
+            </p>
+
+        </div>
+
+
+
+        <div>
+
+
+            <a asp-page="EditTrade"
+               asp-route-id="@Model.Trade.Id"
+               class="btn btn-warning">
+
+
+                <i class="bi bi-pencil"></i>
+                Edit
+
+
+            </a>
+
+
+
+            <a asp-page="TradeHistory"
+               class="btn btn-secondary">
+
+
+                <i class="bi bi-arrow-left"></i>
+                Back
+
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- SUMMARY CARDS -->
+
+
+    <div class="row g-3 mb-4">
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        Symbol
+                    </h6>
+
+
+                    <h3>
+                        @Model.Trade.Symbol
+                    </h3>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        Result
+                    </h6>
+
+
+                    <span class="badge bg-@Model.GetResultBadge(Model.Trade.Result) fs-6">
+
+
+                        @Model.Trade.Result
+
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        Net P/L
+                    </h6>
+
+
+                    <h3 class="@Model.GetProfitClass(Model.Trade.NetProfitLoss)">
+
+
+                        @Model.FormatMoney(
+                            Model.Trade.NetProfitLoss)
+
+
+                    </h3>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        R Multiple
+                    </h6>
+
+
+                    <h3>
+
+                        @Model.Trade.RMultiple
+
+
+                    </h3>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>    <!-- ENTRY / EXIT INFORMATION -->
+
+    <div class="row g-4 mb-4">
+
+
+        <div class="col-lg-6">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Entry Information
+
+                    </h5>
+
+                </div>
+
+
+                <div class="card-body">
+
+
+                    <table class="table">
+
+
+                        <tr>
+                            <th>Date</th>
+                            <td>
+                                @Model.FormatDate(
+                                    Model.Trade.EntryDate)
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <th>Price</th>
+                            <td>
+                                @Model.Trade.EntryPrice
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <th>Quantity</th>
+                            <td>
+                                @Model.Trade.Quantity
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <th>Value</th>
+                            <td>
+                                @Model.FormatMoney(
+                                    Model.Trade.EntryValue)
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <th>Side</th>
+                            <td>
+
+                                <span class="badge bg-@Model.GetSideBadge(Model.Trade.Side)">
+
+                                    @Model.Trade.Side
+
+                                </span>
+
+                            </td>
+                        </tr>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-lg-6">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+
+                        <i class="bi bi-box-arrow-right"></i>
+                        Exit Information
+
+                    </h5>
+
+                </div>
+
+
+                <div class="card-body">
+
+
+                    <table class="table">
+
+
+                        <tr>
+                            <th>Date</th>
+                            <td>
+                                @Model.FormatDate(
+                                    Model.Trade.ExitDate)
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <th>Price</th>
+                            <td>
+                                @Model.Trade.ExitPrice
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <th>Exit Value</th>
+                            <td>
+                                @Model.FormatMoney(
+                                    Model.Trade.ExitValue)
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <th>Status</th>
+                            <td>
+
+                                <span class="badge bg-@Model.GetStatusBadge(Model.Trade.TradeStatus)">
+
+                                    @Model.Trade.TradeStatus
+
+                                </span>
+
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <th>Holding Time</th>
+                            <td>
+                                @Model.Trade.HoldingHours Hours
+                            </td>
+                        </tr>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- RISK MANAGEMENT -->
+
+
+    <div class="card shadow-sm mb-4">
+
+
+        <div class="card-header">
+
+            <h5 class="mb-0">
+
+                <i class="bi bi-shield-check"></i>
+                Risk Management
+
+            </h5>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <div class="row">
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Stop Loss
+                    </strong>
+
+                    <br />
+
+                    @Model.Trade.StopLoss
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Take Profit
+                    </strong>
+
+                    <br />
+
+                    @Model.Trade.TakeProfit
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Risk %
+                    </strong>
+
+                    <br />
+
+                    @Model.Trade.RiskPercent %
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Risk Reward
+                    </strong>
+
+                    <br />
+
+                    @Model.Trade.RiskRewardRatio
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>    <!-- MARKET INFORMATION -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+
+            <h5 class="mb-0">
+
+                <i class="bi bi-graph-up"></i>
+                Market Information
+
+            </h5>
+
+        </div>
+
+
+        <div class="card-body">
+
+
+            <div class="row g-3">
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Market
+                    </strong>
+
+                    <p>
+                        @Model.Trade.Market
+                    </p>
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Broker
+                    </strong>
+
+                    <p>
+                        @Model.Trade.Broker
+                    </p>
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Strategy
+                    </strong>
+
+                    <p>
+                        @Model.Trade.Strategy
+                    </p>
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Setup
+                    </strong>
+
+                    <p>
+                        @Model.Trade.Setup
+                    </p>
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Session
+                    </strong>
+
+                    <p>
+                        @Model.Trade.Session
+                    </p>
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Trend
+                    </strong>
+
+                    <p>
+                        @Model.Trade.Trend
+                    </p>
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        Volatility
+                    </strong>
+
+                    <p>
+                        @Model.Trade.Volatility
+                    </p>
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+                    <strong>
+                        News Impact
+                    </strong>
+
+                    <p>
+                        @Model.Trade.NewsImpact
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- PSYCHOLOGY -->
+
+
+    <div class="card shadow-sm mb-4">
+
+
+        <div class="card-header">
+
+            <h5 class="mb-0">
+
+                <i class="bi bi-emoji-smile"></i>
+                Trading Psychology
+
+            </h5>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <div class="row g-3">
+
+
+                <div class="col-md-4">
+
+                    <strong>
+                        Before Trade
+                    </strong>
+
+
+                    <p>
+                        @Model.Trade.EmotionBefore
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="col-md-4">
+
+                    <strong>
+                        During Trade
+                    </strong>
+
+
+                    <p>
+                        @Model.Trade.EmotionDuring
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="col-md-4">
+
+                    <strong>
+                        After Trade
+                    </strong>
+
+
+                    <p>
+                        @Model.Trade.EmotionAfter
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="col-md-4">
+
+                    <strong>
+                        Confidence
+                    </strong>
+
+
+                    <p>
+                        @Model.Trade.ConfidenceLevel
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="col-md-4">
+
+                    <strong>
+                        Stress Level
+                    </strong>
+
+
+                    <p>
+                        @Model.Trade.StressLevel
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- NOTES -->
+
+
+    <div class="card shadow-sm mb-4">
+
+
+        <div class="card-header">
+
+            <h5 class="mb-0">
+
+                <i class="bi bi-journal-text"></i>
+                Trade Notes
+
+            </h5>
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <h6>
+                Trade Plan
+            </h6>
+
+            <p>
+                @Model.Trade.TradePlan
+            </p>
+
+
+
+            <h6>
+                Entry Reason
+            </h6>
+
+            <p>
+                @Model.Trade.EntryReason
+            </p>
+
+
+
+            <h6>
+                Exit Reason
+            </h6>
+
+            <p>
+                @Model.Trade.ExitReason
+            </p>
+
+
+
+            <h6>
+                Lessons Learned
+            </h6>
+
+            <p>
+                @Model.Trade.LessonsLearned
+            </p>
+
+
+        </div>
+
+
+    </div>
+    <!-- SCREENSHOTS -->
+
+    @if (Model.HasImages())
+    {
+
+        <div class="card shadow-sm mb-4">
+
+
+            <div class="card-header">
+
+                <h5 class="mb-0">
+
+                    <i class="bi bi-images"></i>
+                    Trade Screenshots
+
+                </h5>
+
+            </div>
+
+
+
+            <div class="card-body">
+
+
+                <div class="row g-3">
+
+
+                    @foreach (var image in Model.GetTradeImages())
+                    {
+
+                        <div class="col-md-4">
+
+
+                            <div class="card">
+
+
+                                <img src="@image"
+                                     class="card-img-top img-fluid"
+                                     style="max-height:300px;object-fit:contain;"
+                                     alt="Trade Screenshot" />
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    }
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    }
+
+
+
+
+
+    <!-- AI REVIEW -->
+
+
+    <div class="card shadow-sm mb-4">
+
+
+        <div class="card-header">
+
+            <h5 class="mb-0">
+
+                <i class="bi bi-robot"></i>
+                AI Coach Review
+
+            </h5>
+
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <div class="row">
+
+
+                <div class="col-md-4">
+
+
+                    <strong>
+                        AI Status
+                    </strong>
+
+
+                    <p>
+
+                        @Model.GetAIStatus()
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="col-md-4">
+
+
+                    <strong>
+                        Reviewed
+                    </strong>
+
+
+                    <p>
+
+                        @(Model.Trade.AIReviewed
+                            ? "Yes"
+                            : "No")
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="col-md-4">
+
+
+                    <strong>
+                        Applied Recommendation
+                    </strong>
+
+
+                    <p>
+
+                        @(Model.Trade.AIRecommendationApplied
+                            ? "Yes"
+                            : "No")
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            @if (!string.IsNullOrEmpty(Model.Trade.AIAnalysis))
+            {
+
+                <hr />
+
+
+                <h6>
+                    AI Analysis
+                </h6>
+
+
+                <p>
+                    @Model.Trade.AIAnalysis
+                </p>
+
+            }
+
+
+            @if (!string.IsNullOrEmpty(Model.Trade.AIRecommendations))
+            {
+
+                <h6>
+                    AI Recommendations
+                </h6>
+
+
+                <p>
+                    @Model.Trade.AIRecommendations
+                </p>
+
+            }
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- FOOTER ACTIONS -->
+
+
+    <div class="d-flex justify-content-between mb-5">
+
+
+        <a asp-page="TradeHistory"
+           class="btn btn-secondary">
+
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back To History
+
+
+        </a>
+
+
+
+        <a asp-page="EditTrade"
+           asp-route-id="@Model.Trade.Id"
+           class="btn btn-warning">
+
+
+            <i class="bi bi-pencil"></i>
+
+            Edit Trade
+
+
+        </a>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+@section Scripts
+{
+
+    <script>
+
+        // Image preview animation
+
+        document
+        .querySelectorAll(".card-img-top")
+        .forEach(img =>
+        {
+
+            img.addEventListener("click", () =>
+            {
+                img.classList.toggle("img-zoom");
+            });
+
+        });
+
+
+    </script>
+
+}

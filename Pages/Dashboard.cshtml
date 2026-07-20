@@ -1,0 +1,4534 @@
+@page
+@model TradinProJournal.Pages.DashboardModel
+
+@{
+    ViewData["Title"] = "Pro Trading Dashboard";
+}
+
+<div class="container-fluid mt-4">
+
+
+<!-- ============================= -->
+<!-- PRO HEADER -->
+<!-- ============================= -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-body">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <h1 class="fw-bold">
+
+                    🚀 Trading Pro Dashboard
+
+                </h1>
+
+                <p class="text-muted fs-5">
+
+                    Advanced trading analytics, performance tracking and AI insights.
+
+                </p>
+
+
+                <div class="mt-3">
+
+                    <a asp-page="/AddTrade"
+                       class="btn btn-success me-2">
+
+                        ➕ New Trade
+
+                    </a>
+
+
+                    <a asp-page="/TradeHistory"
+                       class="btn btn-primary me-2">
+
+                        📋 History
+
+                    </a>
+
+
+                    <a asp-page="/Reports"
+                       class="btn btn-dark">
+
+                        📊 Reports
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="col-lg-4 text-center">
+
+
+                <div class="border rounded p-3">
+
+
+                    <h6 class="text-muted">
+
+                        Account Status
+
+                    </h6>
+
+
+                    <h3 class="text-success">
+
+                        💎 PREMIUM
+
+                    </h3>
+
+
+                    <span class="badge bg-success">
+
+                        Active
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+<!-- ============================= -->
+<!-- ACCOUNT OVERVIEW -->
+<!-- ============================= -->
+
+
+<div class="row">
+
+
+
+<div class="col-xl-3 col-md-6 mb-4">
+
+
+<div class="card shadow border-0">
+
+
+<div class="card-body text-center">
+
+
+<h6 class="text-muted">
+
+💰 Account Balance
+
+</h6>
+
+
+<h2 class="fw-bold text-primary">
+
+$ @Model.TotalProfit.ToString("N2")
+
+</h2>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="col-xl-3 col-md-6 mb-4">
+
+
+<div class="card shadow border-0">
+
+
+<div class="card-body text-center">
+
+
+<h6 class="text-muted">
+
+📈 Equity Growth
+
+</h6>
+
+
+<h2 class="fw-bold text-success">
+
+@Model.WinRate.ToString("0.00")%
+
+</h2>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-xl-3 col-md-6 mb-4">
+
+
+<div class="card shadow border-0">
+
+
+<div class="card-body text-center">
+
+
+<h6 class="text-muted">
+
+🔥 Today's Performance
+
+</h6>
+
+
+<h2 class="fw-bold text-warning">
+
+@Model.TodayTrades
+
+</h2>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-xl-3 col-md-6 mb-4">
+
+
+<div class="card shadow border-0">
+
+
+<div class="card-body text-center">
+
+
+<h6 class="text-muted">
+
+📊 Total Trades
+
+</h6>
+
+
+<h2 class="fw-bold text-dark">
+
+@Model.TotalTrades
+
+</h2>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- ============================= -->
+<!-- PROFILE & QUICK INFO -->
+<!-- ============================= -->
+
+
+<div class="row">
+
+
+
+<div class="col-lg-4 mb-4">
+
+
+<div class="card shadow border-0 h-100">
+
+
+<div class="card-header bg-dark text-white">
+
+
+<h5 class="mb-0">
+
+👤 Trader Profile
+
+</h5>
+
+
+</div>
+
+
+
+<div class="card-body text-center">
+
+
+
+<div class="rounded-circle bg-secondary mx-auto mb-3"
+     style="width:90px;height:90px;">
+
+
+</div>
+
+
+
+<h4>
+
+Trader
+
+</h4>
+
+
+
+<p class="text-muted">
+
+Professional Trading Account
+
+</p>
+
+
+
+<button class="btn btn-outline-primary">
+
+Edit Profile
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-lg-8 mb-4">
+
+
+<div class="card shadow border-0 h-100">
+
+
+<div class="card-header bg-primary text-white">
+
+
+<h5 class="mb-0">
+
+⚡ Quick Actions
+
+</h5>
+
+
+</div>
+
+
+
+<div class="card-body">
+
+
+<div class="row text-center">
+
+
+
+<div class="col-md-3 mb-3">
+
+
+<a asp-page="/AddTrade"
+class="btn btn-success w-100 p-3">
+
+
+➕
+<br>
+
+Add Trade
+
+
+</a>
+
+
+</div>
+
+
+
+
+<div class="col-md-3 mb-3">
+
+
+<a asp-page="/TradeHistory"
+class="btn btn-primary w-100 p-3">
+
+
+📋
+<br>
+
+Trades
+
+
+</a>
+
+
+</div>
+
+
+
+
+<div class="col-md-3 mb-3">
+
+
+<a asp-page="/Reports"
+class="btn btn-dark w-100 p-3">
+
+
+📊
+<br>
+
+Reports
+
+
+</a>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-3 mb-3">
+
+
+<button class="btn btn-warning w-100 p-3">
+
+
+🤖
+<br>
+
+AI Review
+
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+<!-- ============================= -->
+<!-- ADVANCED KPI CARDS -->
+<!-- ============================= -->
+
+<div class="row">
+
+    <!-- Profit Factor -->
+
+    <div class="col-xl-3 col-md-6 mb-4">
+
+        <div class="card border-0 shadow h-100">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+                    Profit Factor
+                </small>
+
+                <h2 class="text-success mt-2">
+
+                    @Model.ProfitFactor.ToString("0.00")
+
+                </h2>
+
+                <span class="badge bg-success">
+
+                    Excellent
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Average RR -->
+
+    <div class="col-xl-3 col-md-6 mb-4">
+
+        <div class="card border-0 shadow h-100">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+
+                    Average R:R
+
+                </small>
+
+                <h2 class="text-primary mt-2">
+
+                    @Model.AverageRR.ToString("0.00")
+
+                </h2>
+
+                <span class="badge bg-primary">
+
+                    Risk Control
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Average Win -->
+
+    <div class="col-xl-3 col-md-6 mb-4">
+
+        <div class="card border-0 shadow h-100">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+
+                    Average Win
+
+                </small>
+
+                <h2 class="text-success mt-2">
+
+                    $@Model.AverageWin.ToString("N2")
+
+                </h2>
+
+                <span class="badge bg-success">
+
+                    Positive
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Average Loss -->
+
+    <div class="col-xl-3 col-md-6 mb-4">
+
+        <div class="card border-0 shadow h-100">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+
+                    Average Loss
+
+                </small>
+
+                <h2 class="text-danger mt-2">
+
+                    $@Model.AverageLoss.ToString("N2")
+
+                </h2>
+
+                <span class="badge bg-danger">
+
+                    Risk
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================================= -->
+
+<div class="row">
+
+    <!-- Best Trade -->
+
+    <div class="col-xl-3 col-md-6 mb-4">
+
+        <div class="card border-0 shadow">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+
+                    Biggest Win
+
+                </small>
+
+                <h2 class="text-success">
+
+                    $@(Model.BestTrade?.NetProfitLoss.ToString("N2") ?? "0.00")
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Worst Trade -->
+
+    <div class="col-xl-3 col-md-6 mb-4">
+
+        <div class="card border-0 shadow">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+
+                    Biggest Loss
+
+                </small>
+
+                <h2 class="text-danger">
+
+                    $@(Model.WorstTrade?.NetProfitLoss.ToString("N2") ?? "0.00")
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Win Rate -->
+
+    <div class="col-xl-3 col-md-6 mb-4">
+
+        <div class="card border-0 shadow">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+
+                    Win Rate
+
+                </small>
+
+                <h2 class="text-warning">
+
+                    @Model.WinRate.ToString("0.0")%
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Total Trades -->
+
+    <div class="col-xl-3 col-md-6 mb-4">
+
+        <div class="card border-0 shadow">
+
+            <div class="card-body text-center">
+
+                <small class="text-muted">
+
+                    This Month
+
+                </small>
+
+                <h2 class="text-info">
+
+                    @Model.ThisMonthTrades
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================= -->
+<!-- PERFORMANCE METRICS -->
+<!-- ============================= -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-dark text-white">
+
+        <h5 class="mb-0">
+
+            📊 Performance Metrics
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Winning Trades
+
+                </h6>
+
+                <h3 class="text-success">
+
+                    @Model.WinningTrades
+
+                </h3>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Losing Trades
+
+                </h6>
+
+                <h3 class="text-danger">
+
+                    @Model.LosingTrades
+
+                </h3>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Best Pair
+
+                </h6>
+
+                <h4 class="text-primary">
+
+                    @Model.BestPair
+
+                </h4>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Worst Pair
+
+                </h6>
+
+                <h4 class="text-danger">
+
+                    @Model.WorstPair
+
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================= -->
+<!-- AI PERFORMANCE SCORE -->
+<!-- ============================= -->
+
+<div class="card shadow border-0 mb-5">
+
+    <div class="card-header bg-success text-white">
+
+        <h5 class="mb-0">
+
+            🤖 AI Performance Score
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="progress mb-4" style="height:30px;">
+
+            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                 role="progressbar"
+                 style="width:@Model.WinRate%">
+
+                @Model.WinRate.ToString("0")%
+
+            </div>
+
+        </div>
+
+        <div class="row text-center">
+
+            <div class="col-md-4">
+
+                <h5 class="text-success">
+
+                    Discipline
+
+                </h5>
+
+                <h3>
+
+                    92%
+
+                </h3>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h5 class="text-primary">
+
+                    Consistency
+
+                </h5>
+
+                <h3>
+
+                    88%
+
+                </h3>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h5 class="text-warning">
+
+                    Psychology
+
+                </h5>
+
+                <h3>
+
+                    90%
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- ADVANCED ANALYTICS CHARTS -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Monthly Profit -->
+
+    <div class="col-xl-8 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-primary text-white d-flex justify-content-between">
+
+                <h5 class="mb-0">
+
+                    📊 Monthly Profit Analysis
+
+                </h5>
+
+                <span class="badge bg-light text-dark">
+
+                    Last 12 Months
+
+                </span>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="monthlyChart" height="120"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Win Loss -->
+
+    <div class="col-xl-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    🥧 Win / Loss Ratio
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="winLossChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Equity Curve -->
+
+    <div class="col-xl-8 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-dark text-white">
+
+                <h5 class="mb-0">
+
+                    📈 Equity Curve
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="equityChart" height="120"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Pair Performance -->
+
+    <div class="col-xl-4 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-info text-white">
+
+                <h5 class="mb-0">
+
+                    💹 Pair Performance
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="pairChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Daily Profit -->
+
+    <div class="col-xl-8 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-secondary text-white">
+
+                <h5 class="mb-0">
+
+                    📅 Daily Profit / Loss
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="dailyChart" height="120"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Drawdown -->
+
+    <div class="col-xl-4 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-danger text-white">
+
+                <h5 class="mb-0">
+
+                    📉 Drawdown
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="drawdownChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Weekly Performance -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-warning">
+
+                <h5 class="mb-0">
+
+                    📆 Weekly Performance
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="weeklyChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Monthly Growth -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    🚀 Monthly Growth
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="growthChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- LIVE MARKET OVERVIEW -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-dark text-white">
+
+        <h5 class="mb-0">
+
+            🌍 Trading Overview
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Total Profit
+
+                </h6>
+
+                <h2 class="text-success">
+
+                    $@Model.TotalProfit.ToString("N2")
+
+                </h2>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Total Loss
+
+                </h6>
+
+                <h2 class="text-danger">
+
+                    $@Model.TotalLoss.ToString("N2")
+
+                </h2>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Average Trade
+
+                </h6>
+
+                <h2 class="text-primary">
+
+                    @Model.AverageProfit.ToString("N2")
+
+                </h2>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Win Rate
+
+                </h6>
+
+                <h2 class="text-warning">
+
+                    @Model.WinRate.ToString("0.0")%
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PAIR & STRATEGY ANALYTICS -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Pair Analytics -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-info text-white">
+
+                <h5 class="mb-0">
+                    💹 Pair Analytics
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="pairAnalyticsChart" height="250"></canvas>
+
+                <hr />
+
+                <div class="row text-center">
+
+                    <div class="col-6">
+
+                        <small class="text-muted">
+                            Best Pair
+                        </small>
+
+                        <h5 class="text-success mt-2">
+
+                            @Model.BestPair
+
+                        </h5>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <small class="text-muted">
+                            Worst Pair
+                        </small>
+
+                        <h5 class="text-danger mt-2">
+
+                            @Model.WorstPair
+
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Strategy Analytics -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+                    🎯 Strategy Analytics
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="strategyChart" height="250"></canvas>
+
+                <hr />
+
+                <table class="table table-sm">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Strategy</th>
+                            <th>Win Rate</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Breakout</td>
+
+                            <td class="text-success">
+
+                                72%
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Scalping</td>
+
+                            <td class="text-primary">
+
+                                68%
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Pullback</td>
+
+                            <td>
+
+                                64%
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Trading Sessions -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-dark text-white">
+
+                <h5 class="mb-0">
+
+                    🌏 Trading Sessions
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="sessionChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Market Analysis -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+
+                    📈 Market Analysis
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="marketChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Direction -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-warning">
+
+                <h5 class="mb-0">
+
+                    🔄 BUY vs SELL
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="directionChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Day Analysis -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-secondary text-white">
+
+                <h5 class="mb-0">
+
+                    📅 Day Of Week Analysis
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="weekdayChart" height="120"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Hour Analysis -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-danger text-white">
+
+                <h5 class="mb-0">
+
+                    ⏰ Hourly Performance
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="hourChart" height="120"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-success text-white">
+
+        <h5 class="mb-0">
+
+            🤖 AI Trading Insights
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="alert alert-success">
+
+            ✔ Highest profitability comes from
+            <strong>@Model.BestPair</strong>
+
+        </div>
+
+        <div class="alert alert-warning">
+
+            ⚠ Improve performance on
+            <strong>@Model.WorstPair</strong>
+
+        </div>
+
+        <div class="alert alert-info">
+
+            📈 Current Win Rate:
+            <strong>@Model.WinRate.ToString("0.0")%</strong>
+
+        </div>
+
+        <div class="alert alert-primary mb-0">
+
+            💡 AI Recommendation:
+            Focus on high probability setups and maintain your average R:R above
+            <strong>2.0</strong>.
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- GOALS & PERFORMANCE CENTER -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Monthly Goal -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+                    🎯 Monthly Goal
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <h6>Profit Target</h6>
+
+                <div class="progress mb-3" style="height:25px;">
+
+                    <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                         style="width:72%;">
+
+                        72%
+
+                    </div>
+
+                </div>
+
+                <table class="table table-sm">
+
+                    <tr>
+
+                        <td>Current</td>
+
+                        <td class="text-end text-success">
+
+                            $@Model.TotalProfit.ToString("N2")
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Target</td>
+
+                        <td class="text-end">
+
+                            $10,000
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Psychology -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    🧠 Psychology Score
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <h1 class="display-4 text-success">
+
+                    91%
+
+                </h1>
+
+                <div class="progress mb-3">
+
+                    <div class="progress-bar bg-success"
+                         style="width:91%;"></div>
+
+                </div>
+
+                <small class="text-muted">
+
+                    Emotional discipline is excellent.
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Risk -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-danger text-white">
+
+                <h5 class="mb-0">
+
+                    🔥 Risk Meter
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <canvas id="riskGaugeChart" height="180"></canvas>
+
+                <h4 class="mt-3 text-warning">
+
+                    Medium Risk
+
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- CONSISTENCY -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-dark text-white">
+
+        <h5 class="mb-0">
+
+            📈 Consistency Dashboard
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Discipline
+
+                </h6>
+
+                <h2 class="text-success">
+
+                    92%
+
+                </h2>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Consistency
+
+                </h6>
+
+                <h2 class="text-primary">
+
+                    88%
+
+                </h2>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Confidence
+
+                </h6>
+
+                <h2 class="text-warning">
+
+                    86%
+
+                </h2>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Execution
+
+                </h6>
+
+                <h2 class="text-info">
+
+                    94%
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- ACHIEVEMENTS -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-warning">
+
+        <h5 class="mb-0">
+
+            🏆 Achievements
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-2">
+
+                <div class="p-3">
+
+                    🥇
+
+                    <h6 class="mt-2">
+
+                        First Profit
+
+                    </h6>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <div class="p-3">
+
+                    🔥
+
+                    <h6 class="mt-2">
+
+                        10 Wins
+
+                    </h6>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <div class="p-3">
+
+                    🚀
+
+                    <h6 class="mt-2">
+
+                        100 Trades
+
+                    </h6>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <div class="p-3">
+
+                    💰
+
+                    <h6 class="mt-2">
+
+                        $1K Profit
+
+                    </h6>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <div class="p-3">
+
+                    📈
+
+                    <h6 class="mt-2">
+
+                        70% Win
+
+                    </h6>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <div class="p-3">
+
+                    👑
+
+                    <h6 class="mt-2">
+
+                        Elite Trader
+
+                    </h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- CALENDAR HEATMAP -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-5">
+
+    <div class="card-header bg-success text-white">
+
+        <h5 class="mb-0">
+
+            📅 Trading Calendar Heatmap
+
+        </h5>
+
+    </div>
+
+    <div class="card-body text-center">
+
+        <canvas id="calendarHeatmap" height="180"></canvas>
+
+        <small class="text-muted">
+
+            Green = Profitable Day &nbsp;&nbsp; Red = Losing Day
+
+        </small>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TRADING CENTER -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Recent Trades -->
+
+    <div class="col-lg-8 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-primary text-white d-flex justify-content-between">
+
+                <h5 class="mb-0">
+
+                    📋 Recent Trades
+
+                </h5>
+
+                <a asp-page="/TradeHistory"
+                   class="btn btn-sm btn-light">
+
+                    View All
+
+                </a>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Date</th>
+
+                            <th>Pair</th>
+
+                            <th>Direction</th>
+
+                            <th>Market</th>
+
+                            <th class="text-end">P/L</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.RecentTrades.Any())
+                        {
+                            @foreach (var trade in Model.RecentTrades)
+                            {
+                                <tr>
+
+                                    <td>
+
+                                        @trade.TradeDate.ToString("dd MMM yyyy")
+
+                                    </td>
+
+                                    <td>
+
+                                        <strong>@trade.Pair</strong>
+
+                                    </td>
+
+                                    <td>
+
+                                        @if (trade.Direction == "BUY")
+                                        {
+                                            <span class="badge bg-success">
+
+                                                BUY
+
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+
+                                                SELL
+
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        @trade.Market
+
+                                    </td>
+
+                                    <td class="text-end">
+
+                                        @if (trade.ProfitLoss >= 0)
+                                        {
+                                            <span class="fw-bold text-success">
+
+                                                +@trade.ProfitLoss.ToString("N2")
+
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="fw-bold text-danger">
+
+                                                @trade.ProfitLoss.ToString("N2")
+
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+
+                                <td colspan="5"
+                                    class="text-center text-muted py-4">
+
+                                    No trades found.
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Notification Center -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-dark text-white">
+
+                <h5 class="mb-0">
+
+                    🔔 Notifications
+
+                </h5>
+
+            </div>
+
+            <div class="list-group list-group-flush">
+
+                <div class="list-group-item">
+
+                    ✅ Dashboard Updated
+
+                </div>
+
+                <div class="list-group-item">
+
+                    📈 Monthly report ready
+
+                </div>
+
+                <div class="list-group-item">
+
+                    🤖 AI review available
+
+                </div>
+
+                <div class="list-group-item">
+
+                    🎯 Goal progress updated
+
+                </div>
+
+                <div class="list-group-item">
+
+                    ☁ Cloud backup completed
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TOP WINNERS & LOSERS -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    🏆 Top Winners
+
+                </h5>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-striped mb-0">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Pair</th>
+
+                            <th>Date</th>
+
+                            <th class="text-end">Profit</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var trade in Model.TopWinners)
+                        {
+                            <tr>
+
+                                <td>@trade.Pair</td>
+
+                                <td>@trade.TradeDate.ToString("dd MMM")</td>
+
+                                <td class="text-success text-end fw-bold">
+
+                                    +@trade.ProfitLoss.ToString("N2")
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-danger text-white">
+
+                <h5 class="mb-0">
+
+                    📉 Top Losers
+
+                </h5>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-striped mb-0">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Pair</th>
+
+                            <th>Date</th>
+
+                            <th class="text-end">Loss</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var trade in Model.TopLosers)
+                        {
+                            <tr>
+
+                                <td>@trade.Pair</td>
+
+                                <td>@trade.TradeDate.ToString("dd MMM")</td>
+
+                                <td class="text-danger text-end fw-bold">
+
+                                    @trade.ProfitLoss.ToString("N2")
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- WATCHLIST -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-warning">
+
+        <h5 class="mb-0">
+
+            ⭐ Favorite Markets
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-2"><span class="badge bg-primary p-3">EUR/USD</span></div>
+
+            <div class="col-md-2"><span class="badge bg-success p-3">GBP/USD</span></div>
+
+            <div class="col-md-2"><span class="badge bg-dark p-3">XAU/USD</span></div>
+
+            <div class="col-md-2"><span class="badge bg-danger p-3">BTC/USD</span></div>
+
+            <div class="col-md-2"><span class="badge bg-info p-3">NAS100</span></div>
+
+            <div class="col-md-2"><span class="badge bg-secondary p-3">US30</span></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- AI TRADING COACH -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <div class="col-lg-8 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-dark text-white">
+
+                <h5 class="mb-0">
+
+                    🤖 AI Trading Coach
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-success">
+
+                    <strong>Strength</strong><br />
+
+                    Your win rate is improving. Continue following your trading plan.
+
+                </div>
+
+                <div class="alert alert-warning">
+
+                    <strong>Risk Alert</strong><br />
+
+                    Avoid increasing lot size after consecutive winning trades.
+
+                </div>
+
+                <div class="alert alert-info">
+
+                    <strong>Today's Focus</strong><br />
+
+                    Wait for A+ setups only.
+
+                </div>
+
+                <div class="alert alert-danger mb-0">
+
+                    <strong>Improvement</strong><br />
+
+                    Reduce emotional trades and maintain your average R:R above 2.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Psychology Score -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+
+                    🧠 Psychology
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <canvas id="psychologyChart" height="220"></canvas>
+
+                <h2 class="mt-3 text-success">
+
+                    90%
+
+                </h2>
+
+                <small class="text-muted">
+
+                    Emotion Control
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- DAILY JOURNAL -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-success text-white">
+
+        <h5 class="mb-0">
+
+            📖 Daily Trading Journal
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Market Notes
+
+            </label>
+
+            <textarea class="form-control"
+                      rows="4"
+                      placeholder="Write today's trading notes..."></textarea>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Lessons Learned
+
+            </label>
+
+            <textarea class="form-control"
+                      rows="4"
+                      placeholder="What did you learn today?"></textarea>
+
+        </div>
+
+        <button class="btn btn-success">
+
+            💾 Save Journal
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- GOALS -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-warning">
+
+                <h5 class="mb-0">
+
+                    🎯 Trading Goals
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="form-check mb-2">
+
+                    <input class="form-check-input" type="checkbox" checked>
+
+                    <label class="form-check-label">
+
+                        Follow trading plan
+
+                    </label>
+
+                </div>
+
+                <div class="form-check mb-2">
+
+                    <input class="form-check-input" type="checkbox">
+
+                    <label class="form-check-label">
+
+                        No revenge trading
+
+                    </label>
+
+                </div>
+
+                <div class="form-check mb-2">
+
+                    <input class="form-check-input" type="checkbox">
+
+                    <label class="form-check-label">
+
+                        Maximum 3 trades
+
+                    </label>
+
+                </div>
+
+                <div class="form-check mb-2">
+
+                    <input class="form-check-input" type="checkbox">
+
+                    <label class="form-check-label">
+
+                        Risk only 1%
+
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Habit Tracker -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-info text-white">
+
+                <h5 class="mb-0">
+
+                    📅 Habit Tracker
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-bordered text-center">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Habit</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Trading Plan</td>
+
+                            <td>✅</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Risk Management</td>
+
+                            <td>✅</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>No FOMO</td>
+
+                            <td>⚠</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Journal Update</td>
+
+                            <td>✅</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Review Trades</td>
+
+                            <td>❌</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TRADING STREAK -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-5">
+
+    <div class="card-header bg-danger text-white">
+
+        <h5 class="mb-0">
+
+            🔥 Trading Streak
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Winning Streak
+
+                </h6>
+
+                <h2 class="text-success">
+
+                    7
+
+                </h2>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Losing Streak
+
+                </h6>
+
+                <h2 class="text-danger">
+
+                    2
+
+                </h2>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Best Month
+
+                </h6>
+
+                <h2 class="text-primary">
+
+                    May
+
+                </h2>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6 class="text-muted">
+
+                    Best Win Rate
+
+                </h6>
+
+                <h2 class="text-warning">
+
+                    82%
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- REPORTS & EXPORT CENTER -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Reports -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+
+                    📊 Reports Center
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="list-group">
+
+                    <a href="#"
+                       class="list-group-item list-group-item-action">
+
+                        📅 Daily Report
+
+                    </a>
+
+                    <a href="#"
+                       class="list-group-item list-group-item-action">
+
+                        📆 Weekly Report
+
+                    </a>
+
+                    <a href="#"
+                       class="list-group-item list-group-item-action">
+
+                        📈 Monthly Report
+
+                    </a>
+
+                    <a href="#"
+                       class="list-group-item list-group-item-action">
+
+                        📉 Yearly Report
+
+                    </a>
+
+                    <a href="#"
+                       class="list-group-item list-group-item-action">
+
+                        🤖 AI Performance Report
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Export -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    📤 Export Center
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="d-grid gap-3">
+
+                    <button class="btn btn-outline-danger">
+
+                        📄 Export PDF
+
+                    </button>
+
+                    <button class="btn btn-outline-success">
+
+                        📗 Export Excel
+
+                    </button>
+
+                    <button class="btn btn-outline-primary">
+
+                        📘 Export CSV
+
+                    </button>
+
+                    <button class="btn btn-outline-dark">
+
+                        🖨 Print Report
+
+                    </button>
+
+                    <button class="btn btn-warning">
+
+                        ✉ Email Report
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- CLOUD BACKUP -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-info text-white">
+
+                <h5 class="mb-0">
+
+                    ☁ Cloud Backup
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <p>
+
+                    Backup Status
+
+                </p>
+
+                <div class="progress mb-3">
+
+                    <div class="progress-bar bg-success"
+                         style="width:100%">
+
+                        100%
+
+                    </div>
+
+                </div>
+
+                <p class="text-success">
+
+                    ✔ Last Backup : Today
+
+                </p>
+
+                <button class="btn btn-primary">
+
+                    Backup Now
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- License -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-dark text-white">
+
+                <h5 class="mb-0">
+
+                    🔑 License
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <h2 class="text-success">
+
+                    PREMIUM
+
+                </h2>
+
+                <p>
+
+                    License Status : Active
+
+                </p>
+
+                <span class="badge bg-success">
+
+                    Valid Until 2030
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- SETTINGS -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-secondary text-white">
+
+        <h5 class="mb-0">
+
+            ⚙ Settings
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-3">
+
+                <button class="btn btn-outline-dark w-100">
+
+                    🌙 Dark Mode
+
+                </button>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <button class="btn btn-outline-primary w-100">
+
+                    💱 Currency
+
+                </button>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <button class="btn btn-outline-success w-100">
+
+                    🌍 Language
+
+                </button>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <button class="btn btn-outline-warning w-100">
+
+                    👤 Profile
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PREMIUM FEATURES -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-5">
+
+    <div class="card-header bg-warning">
+
+        <h5 class="mb-0">
+
+            💎 Premium Features
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-2">
+
+                <h1>🤖</h1>
+
+                <small>AI Coach</small>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <h1>📊</h1>
+
+                <small>Advanced Analytics</small>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <h1>☁</h1>
+
+                <small>Cloud Sync</small>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <h1>📱</h1>
+
+                <small>Mobile App</small>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <h1>📈</h1>
+
+                <small>Unlimited Reports</small>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <h1>🔒</h1>
+
+                <small>Secure Backup</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- ADMIN & SYSTEM CENTER -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- User Statistics -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+                    👥 User Statistics
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Total Users</span>
+                    <strong>1,284</strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Premium Users</span>
+                    <strong class="text-success">472</strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Online Now</span>
+                    <strong class="text-primary">81</strong>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <span>Today's Signups</span>
+                    <strong class="text-warning">14</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- System Health -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+                    🖥 System Health
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <p>CPU Usage</p>
+
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-success"
+                         style="width:32%">
+                        32%
+                    </div>
+                </div>
+
+                <p>Memory Usage</p>
+
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-warning"
+                         style="width:58%">
+                        58%
+                    </div>
+                </div>
+
+                <p>Database</p>
+
+                <div class="progress">
+                    <div class="progress-bar bg-info"
+                         style="width:89%">
+                        Healthy
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Security -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-danger text-white">
+
+                <h5 class="mb-0">
+                    🔐 Security Center
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <ul class="list-group">
+
+                    <li class="list-group-item">
+
+                        ✅ SSL Enabled
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        ✅ Firewall Active
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        ✅ Database Encrypted
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        ✅ Daily Backup
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        ✅ 2FA Ready
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- LIVE ACTIVITY -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-dark text-white">
+
+        <h5 class="mb-0">
+            📡 Live Activity Feed
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="timeline">
+
+            <p>🟢 User John added EUR/USD trade.</p>
+
+            <p>🟢 AI Report generated.</p>
+
+            <p>🟢 Monthly backup completed.</p>
+
+            <p>🟢 Strategy report exported.</p>
+
+            <p>🟢 User profile updated.</p>
+
+            <p>🟢 Trading journal synced.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- AUDIT LOG -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-secondary text-white">
+
+        <h5 class="mb-0">
+            📜 Audit Log
+        </h5>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th>Date</th>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>Today</td>
+
+                    <td>Admin</td>
+
+                    <td>Created Report</td>
+
+                    <td>
+
+                        <span class="badge bg-success">
+
+                            Success
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Today</td>
+
+                    <td>Trader01</td>
+
+                    <td>Added Trade</td>
+
+                    <td>
+
+                        <span class="badge bg-primary">
+
+                            Completed
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Yesterday</td>
+
+                    <td>System</td>
+
+                    <td>Cloud Backup</td>
+
+                    <td>
+
+                        <span class="badge bg-success">
+
+                            Completed
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- QUICK ADMIN ACTIONS -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-5">
+
+    <div class="card-header bg-warning">
+
+        <h5 class="mb-0">
+
+            ⚡ Quick Actions
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-3 mb-3">
+
+                <button class="btn btn-primary w-100">
+
+                    👥 Manage Users
+
+                </button>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <button class="btn btn-success w-100">
+
+                    📊 Generate Report
+
+                </button>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <button class="btn btn-danger w-100">
+
+                    ☁ Backup Now
+
+                </button>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <button class="btn btn-dark w-100">
+
+                    ⚙ System Settings
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- MARKET CENTER -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Economic Calendar -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-danger text-white">
+
+                <h5 class="mb-0">
+                    🌍 Economic Calendar
+                </h5>
+
+            </div>
+
+            <div class="card-body p-0">
+
+                <table class="table table-hover mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Time</th>
+                            <th>Event</th>
+                            <th>Impact</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>09:30</td>
+
+                            <td>USD CPI</td>
+
+                            <td>
+
+                                <span class="badge bg-danger">
+
+                                    High
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>11:00</td>
+
+                            <td>EUR ECB Speech</td>
+
+                            <td>
+
+                                <span class="badge bg-warning">
+
+                                    Medium
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>14:30</td>
+
+                            <td>GBP GDP</td>
+
+                            <td>
+
+                                <span class="badge bg-danger">
+
+                                    High
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>18:00</td>
+
+                            <td>FOMC Minutes</td>
+
+                            <td>
+
+                                <span class="badge bg-danger">
+
+                                    High
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Forex News -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+
+                    📰 Market News
+
+                </h5>
+
+            </div>
+
+            <div class="list-group list-group-flush">
+
+                <a href="#" class="list-group-item list-group-item-action">
+
+                    📈 Gold reaches new weekly high.
+
+                </a>
+
+                <a href="#" class="list-group-item list-group-item-action">
+
+                    💵 Dollar strengthens after CPI.
+
+                </a>
+
+                <a href="#" class="list-group-item list-group-item-action">
+
+                    🇪🇺 ECB hints at rate decision.
+
+                </a>
+
+                <a href="#" class="list-group-item list-group-item-action">
+
+                    📊 Nasdaq opens higher.
+
+                </a>
+
+                <a href="#" class="list-group-item list-group-item-action">
+
+                    🪙 Bitcoin breaks resistance.
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- LIVE MARKET -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Currency Rates -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    💱 Live Rates
+
+                </h5>
+
+            </div>
+
+            <table class="table mb-0">
+
+                <tbody>
+
+                    <tr>
+
+                        <td>EUR/USD</td>
+
+                        <td class="text-success">
+
+                            1.1248 ▲
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>GBP/USD</td>
+
+                        <td class="text-danger">
+
+                            1.2785 ▼
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>USD/JPY</td>
+
+                        <td class="text-success">
+
+                            154.31 ▲
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>AUD/USD</td>
+
+                        <td class="text-success">
+
+                            0.6682 ▲
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>USD/CAD</td>
+
+                        <td class="text-danger">
+
+                            1.3580 ▼
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Market Sentiment -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-warning">
+
+                <h5 class="mb-0">
+
+                    📊 Market Sentiment
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <h2 class="text-success">
+
+                    BULLISH
+
+                </h2>
+
+                <div class="progress">
+
+                    <div class="progress-bar bg-success"
+                         style="width:74%">
+
+                        74%
+
+                    </div>
+
+                </div>
+
+                <small class="text-muted">
+
+                    Overall Market Bias
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Fear & Greed -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-dark text-white">
+
+                <h5 class="mb-0">
+
+                    😎 Fear & Greed
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <canvas id="fearGreedChart"
+                        height="170">
+
+                </canvas>
+
+                <h4 class="mt-3">
+
+                    68 / 100
+
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- WATCHLIST -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-info text-white">
+
+        <h5 class="mb-0">
+
+            ⭐ Market Watchlist
+
+        </h5>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th>Symbol</th>
+
+                    <th>Price</th>
+
+                    <th>Change</th>
+
+                    <th>Trend</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>XAU/USD</td>
+
+                    <td>2368.52</td>
+
+                    <td class="text-success">
+
+                        +1.82%
+
+                    </td>
+
+                    <td>📈</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>BTC/USD</td>
+
+                    <td>118,520</td>
+
+                    <td class="text-success">
+
+                        +3.25%
+
+                    </td>
+
+                    <td>🚀</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>NAS100</td>
+
+                    <td>22,480</td>
+
+                    <td class="text-danger">
+
+                        -0.45%
+
+                    </td>
+
+                    <td>📉</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>US30</td>
+
+                    <td>44,310</td>
+
+                    <td class="text-success">
+
+                        +0.90%
+
+                    </td>
+
+                    <td>📈</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- AI OPPORTUNITIES -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-5">
+
+    <div class="card-header bg-success text-white">
+
+        <h5 class="mb-0">
+
+            🤖 AI Trading Opportunities
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="alert alert-success">
+
+            BUY Opportunity detected on EUR/USD.
+
+        </div>
+
+        <div class="alert alert-warning">
+
+            Gold approaching resistance zone.
+
+        </div>
+
+        <div class="alert alert-info">
+
+            BTC showing bullish momentum.
+
+        </div>
+
+        <div class="alert alert-danger">
+
+            Avoid trading during upcoming USD news.
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PERFORMANCE & FUNDING CENTER -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <!-- Trader Level -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+                    🏅 Trader Level
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <h1 class="display-5 text-warning">
+                    GOLD
+                </h1>
+
+                <p class="text-muted">
+                    Experience Level
+                </p>
+
+                <div class="progress mb-3">
+
+                    <div class="progress-bar bg-warning"
+                         style="width:78%">
+                        78%
+                    </div>
+
+                </div>
+
+                <small>
+                    220 XP needed for Platinum
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Funding Challenge -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+                    💰 Funding Challenge
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <p>Profit Target</p>
+
+                <div class="progress mb-3">
+
+                    <div class="progress-bar bg-success"
+                         style="width:65%">
+                        65%
+                    </div>
+
+                </div>
+
+                <p>Maximum Drawdown</p>
+
+                <div class="progress mb-3">
+
+                    <div class="progress-bar bg-danger"
+                         style="width:18%">
+                        18%
+                    </div>
+
+                </div>
+
+                <p>Trading Days</p>
+
+                <div class="progress">
+
+                    <div class="progress-bar bg-info"
+                         style="width:42%">
+                        Day 13 / 30
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Risk Calculator -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-danger text-white">
+
+                <h5 class="mb-0">
+                    🧮 Risk Calculator
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+
+                    <label>Account Balance</label>
+
+                    <input type="number"
+                           class="form-control"
+                           value="10000">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Risk %</label>
+
+                    <input type="number"
+                           class="form-control"
+                           value="1">
+
+                </div>
+
+                <button class="btn btn-danger w-100">
+
+                    Calculate
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- ACCOUNT GROWTH -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-dark text-white">
+
+        <h5 class="mb-0">
+            📈 Account Growth Timeline
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <canvas id="growthTimelineChart"
+                height="110"></canvas>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PERFORMANCE LEADERBOARD -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-warning">
+
+        <h5 class="mb-0">
+            🏆 Performance Leaderboard
+        </h5>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Trader</th>
+
+                    <th>Win Rate</th>
+
+                    <th>Profit</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>1</td>
+
+                    <td>You</td>
+
+                    <td>78%</td>
+
+                    <td class="text-success">
+                        +$12,840
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>2</td>
+
+                    <td>Trader A</td>
+
+                    <td>75%</td>
+
+                    <td>$10,320</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>3</td>
+
+                    <td>Trader B</td>
+
+                    <td>71%</td>
+
+                    <td>$8,910</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- ACHIEVEMENT BADGES -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-success text-white">
+
+        <h5 class="mb-0">
+            🎖 Achievement Badges
+        </h5>
+
+    </div>
+
+    <div class="card-body text-center">
+
+        <span class="badge bg-warning p-3 m-2">
+            🥇 First Profit
+        </span>
+
+        <span class="badge bg-success p-3 m-2">
+            🔥 10 Wins
+        </span>
+
+        <span class="badge bg-primary p-3 m-2">
+            💰 $1K Profit
+        </span>
+
+        <span class="badge bg-info p-3 m-2">
+            📈 100 Trades
+        </span>
+
+        <span class="badge bg-danger p-3 m-2">
+            🚀 Elite Trader
+        </span>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- LIVE SESSION PANEL -->
+<!-- ===================================================== -->
+
+<div class="card shadow border-0 mb-5">
+
+    <div class="card-header bg-primary text-white">
+
+        <h5 class="mb-0">
+            🔴 Live Trading Session
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+
+                <h6>Session</h6>
+
+                <h4>London</h4>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6>Status</h6>
+
+                <span class="badge bg-success">
+                    OPEN
+                </span>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6>Volatility</h6>
+
+                <span class="badge bg-warning">
+                    HIGH
+                </span>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <h6>Best Pair</h6>
+
+                <strong>GBP/USD</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+
+<hr class="mt-5"/>
+
+<div class="text-center text-muted mb-4">
+
+    <h6 class="fw-bold">
+
+        TradinPro Journal
+
+    </h6>
+
+    <p>
+
+        Professional Trading Journal & Analytics Platform
+
+    </p>
+
+    <small>
+
+        Version 1.0.0 | © @DateTime.Now.Year TradinPro
+
+    </small>
+
+</div>
+
+@section Scripts{
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="~/js/dashboard.js"></script>
+
+<script>
+
+createMonthlyChart(
+    @Html.Raw(Model.MonthLabels),
+    @Html.Raw(Model.MonthProfits)
+);
+
+createEquityChart(
+    @Html.Raw(Model.EquityLabels),
+    @Html.Raw(Model.EquityData)
+);
+
+createPairChart(
+    @Html.Raw(Model.PairLabels),
+    @Html.Raw(Model.PairProfits)
+);
+
+createDailyChart(
+    @Html.Raw(Model.DailyLabels),
+    @Html.Raw(Model.DailyProfits)
+);
+
+createWinLossChart(
+    @Html.Raw(Model.WinLossData)
+);
+
+// Psychology Chart
+
+const psychology=document.getElementById("psychologyChart");
+
+if(psychology){
+
+new Chart(psychology,{
+
+type:'doughnut',
+
+data:{
+labels:["Control","Emotion"],
+datasets:[{
+data:[90,10]
+}]
+},
+
+options:{
+responsive:true,
+maintainAspectRatio:false
+}
+
+});
+
+}
+
+// Fear Greed
+
+const fg=document.getElementById("fearGreedChart");
+
+if(fg){
+
+new Chart(fg,{
+
+type:'doughnut',
+
+data:{
+labels:["Greed","Fear"],
+datasets:[{
+data:[68,32]
+}]
+},
+
+options:{
+responsive:true,
+maintainAspectRatio:false
+}
+
+});
+
+}
+
+// Growth Timeline
+
+const growth=document.getElementById("growthTimelineChart");
+
+if(growth){
+
+new Chart(growth,{
+
+type:'line',
+
+data:{
+
+labels:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug"],
+
+datasets:[{
+
+label:"Balance",
+
+data:[10000,10300,10800,11200,11900,12400,13100,13900],
+
+fill:false
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+maintainAspectRatio:false
+
+}
+
+});
+
+}
+
+</script>
+
+<style>
+
+/* ========================= */
+
+body{
+
+background:#f4f7fb;
+
+}
+
+.card{
+
+border-radius:18px;
+
+transition:.25s;
+
+}
+
+.card:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 15px 30px rgba(0,0,0,.12);
+
+}
+
+.card-header{
+
+font-weight:700;
+
+}
+
+.table{
+
+vertical-align:middle;
+
+}
+
+.progress{
+
+height:10px;
+
+}
+
+.badge{
+
+font-size:.85rem;
+
+}
+
+canvas{
+
+max-height:340px;
+
+}
+
+</style>
+
+}

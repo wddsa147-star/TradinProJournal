@@ -1,0 +1,732 @@
+@page
+@model TradinProJournal.Pages.Reports.IndexModel
+
+@{
+    ViewData["Title"] = "Trading Reports";
+}
+
+
+<div class="container-fluid">
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2>
+                <i class="bi bi-file-earmark-bar-graph"></i>
+                Trading Reports
+            </h2>
+
+            <p class="text-muted">
+                Generate and export detailed trading performance reports
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <a asp-page-handler="ExportCsv"
+               class="btn btn-outline-primary">
+
+                <i class="bi bi-filetype-csv"></i>
+                CSV
+
+            </a>
+
+
+            <a asp-page-handler="ExportExcel"
+               class="btn btn-success">
+
+                <i class="bi bi-file-earmark-excel"></i>
+                Excel
+
+            </a>
+
+
+            <button onclick="window.print()"
+                    class="btn btn-secondary">
+
+                <i class="bi bi-printer"></i>
+                Print
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- DATE FILTER -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+
+            <h5 class="mb-0">
+                <i class="bi bi-calendar-range"></i>
+                Report Period
+            </h5>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <form method="get">
+
+                <div class="row g-3 align-items-end">
+
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            From Date
+                        </label>
+
+                        <input asp-for="FromDate"
+                               type="date"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            To Date
+                        </label>
+
+                        <input asp-for="ToDate"
+                               type="date"
+                               class="form-control" />
+
+                    </div>
+
+
+
+                    <div class="col-md-4">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            <i class="bi bi-search"></i>
+                            Generate Report
+
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>    <!-- SUMMARY CARDS -->
+
+
+    <div class="row g-3 mb-4">
+
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        Total Trades
+                    </h6>
+
+
+                    <h2>
+                        @Model.TotalTrades
+                    </h2>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        Winning Trades
+                    </h6>
+
+
+                    <h2 class="text-success">
+                        @Model.WinningTrades
+                    </h2>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        Losing Trades
+                    </h6>
+
+
+                    <h2 class="text-danger">
+                        @Model.LosingTrades
+                    </h2>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        Win Rate
+                    </h6>
+
+
+                    <h2 class="text-primary">
+                        @Model.WinRate %
+                    </h2>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- PROFIT SUMMARY -->
+
+
+    <div class="row g-3 mb-4">
+
+
+        <div class="col-md-4">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        Total Profit / Loss
+                    </h6>
+
+
+                    <h3 class="@Model.GetProfitClass(Model.TotalProfitLoss)">
+
+                        @Model.FormatAmount(
+                            Model.TotalProfitLoss)
+
+                    </h3>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <div class="col-md-4">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        Profit Factor
+                    </h6>
+
+
+                    <h3>
+                        @Model.ProfitFactor
+                    </h3>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <div class="col-md-4">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+                        Average Loss
+                    </h6>
+
+
+                    <h3 class="text-danger">
+
+                        @Model.FormatAmount(
+                            Model.AverageLoss)
+
+                    </h3>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- WEEKLY REPORT -->
+
+
+    @if(Model.WeeklyReports != null &&
+        Model.WeeklyReports.Any())
+    {
+
+
+        <div class="card shadow-sm mb-4">
+
+
+            <div class="card-header">
+
+
+                <h5 class="mb-0">
+
+                    <i class="bi bi-calendar-week"></i>
+                    Weekly Performance
+
+                </h5>
+
+
+            </div>
+
+
+
+
+            <div class="card-body">
+
+
+                <div class="table-responsive">
+
+
+                    <table class="table table-hover">
+
+
+                        <thead class="table-dark">
+
+
+                            <tr>
+
+                                <th>
+                                    Week
+                                </th>
+
+
+                                <th>
+                                    Trades
+                                </th>
+
+
+                                <th>
+                                    Profit/Loss
+                                </th>
+
+
+                                <th>
+                                    Win Rate
+                                </th>
+
+
+                            </tr>
+
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                        @foreach(var week in Model.WeeklyReports)
+                        {
+
+
+                            <tr>
+
+
+                                <td>
+                                    @week.Week
+                                </td>
+
+
+                                <td>
+                                    @week.Trades
+                                </td>
+
+
+                                <td class="@Model.GetProfitClass(week.ProfitLoss)">
+
+                                    @Model.FormatAmount(
+                                        week.ProfitLoss)
+
+                                </td>
+
+
+                                <td>
+                                    @week.WinRate %
+                                </td>
+
+
+                            </tr>
+
+
+                        }
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    }    <!-- REPORT INFORMATION -->
+
+
+    <div class="card shadow-sm mb-4">
+
+
+        <div class="card-header">
+
+
+            <h5 class="mb-0">
+
+                <i class="bi bi-file-text"></i>
+                Report Information
+
+            </h5>
+
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <div class="row">
+
+
+                <div class="col-md-6">
+
+
+                    <h6>
+                        Report Name
+                    </h6>
+
+
+                    <p>
+                        @Model.GetReportTitle()
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+
+                    <h6>
+                        From
+                    </h6>
+
+
+                    <p>
+                        @Model.FromDate.ToString("yyyy-MM-dd")
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="col-md-3">
+
+
+                    <h6>
+                        To
+                    </h6>
+
+
+                    <p>
+                        @Model.ToDate.ToString("yyyy-MM-dd")
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- EXPORT CENTER -->
+
+
+    <div class="card shadow-sm mb-5">
+
+
+        <div class="card-header">
+
+
+            <h5 class="mb-0">
+
+                <i class="bi bi-download"></i>
+                Export Report
+
+            </h5>
+
+
+        </div>
+
+
+
+
+        <div class="card-body text-center">
+
+
+            <p class="text-muted">
+
+                Download your trading performance report in different formats.
+
+            </p>
+
+
+
+
+            <div class="d-flex justify-content-center gap-3">
+
+
+                <a asp-page-handler="ExportCsv"
+                   class="btn btn-outline-primary btn-lg">
+
+                    <i class="bi bi-filetype-csv"></i>
+
+                    Export CSV
+
+                </a>
+
+
+
+
+                <a asp-page-handler="ExportExcel"
+                   class="btn btn-success btn-lg">
+
+
+                    <i class="bi bi-file-earmark-excel"></i>
+
+                    Export Excel
+
+
+                </a>
+
+
+
+
+                <button onclick="window.print()"
+                        class="btn btn-secondary btn-lg">
+
+
+                    <i class="bi bi-printer"></i>
+
+                    Print Report
+
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+@section Scripts
+{
+
+<script>
+
+
+window.onbeforeprint = function()
+{
+
+    document
+    .querySelectorAll(".btn")
+    .forEach(btn =>
+    {
+        btn.style.display = "none";
+    });
+
+};
+
+
+
+window.onafterprint = function()
+{
+
+    document
+    .querySelectorAll(".btn")
+    .forEach(btn =>
+    {
+        btn.style.display = "";
+
+    });
+
+};
+
+
+</script>
+
+}
+
+
+
+
+
+@section Styles
+{
+
+<style>
+
+
+@@media print
+{
+
+    .navbar,
+    .sidebar
+    {
+        display:none!important;
+    }
+
+
+    .btn
+    {
+        display:none!important;
+    }
+
+
+    .card
+    {
+        box-shadow:none!important;
+        border:1px solid #ddd;
+    }
+
+
+    body
+    {
+        background:white!important;
+    }
+
+
+}
+
+
+</style>
+
+
+}

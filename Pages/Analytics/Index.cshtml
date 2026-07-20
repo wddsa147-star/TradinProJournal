@@ -1,0 +1,792 @@
+@page
+@model TradinProJournal.Pages.Analytics.IndexModel
+
+@{
+    ViewData["Title"] = "Analytics";
+}
+
+
+<div class="container-fluid">
+
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+
+        <div>
+
+            <h2>
+
+                <i class="bi bi-bar-chart-line"></i>
+
+                Trading Analytics
+
+            </h2>
+
+
+            <p class="text-muted">
+
+                Analyze your trading performance and statistics
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- SUMMARY CARDS -->
+
+
+    <div class="row g-3 mb-4">
+
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Total Trades
+
+                    </h6>
+
+
+                    <h2>
+
+                        @Model.TotalTrades
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Win Rate
+
+                    </h6>
+
+
+                    <h2 class="text-success">
+
+                        @Model.WinRate %
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Total P/L
+
+                    </h6>
+
+
+                    <h2 class="@Model.GetProfitClass(Model.TotalProfitLoss)">
+
+
+                        @Model.TotalProfitLoss
+
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Profit Factor
+
+                    </h6>
+
+
+                    <h2>
+
+                        @Model.ProfitFactor
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+    <!-- ADVANCED STATISTICS -->
+
+
+    <div class="row g-3 mb-4">
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Average Win
+
+                    </h6>
+
+
+                    <h4 class="text-success">
+
+                        @Model.AverageWin
+
+                    </h4>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Average Loss
+
+                    </h6>
+
+
+                    <h4 class="text-danger">
+
+                        @Model.AverageLoss
+
+                    </h4>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Expectancy
+
+                    </h6>
+
+
+                    <h4 class="@Model.GetProfitClass(Model.Expectancy)">
+
+
+                        @Model.Expectancy
+
+
+                    </h4>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body">
+
+
+                    <h6 class="text-muted">
+
+                        Maximum Drawdown
+
+                    </h6>
+
+
+                    <h4 class="text-danger">
+
+                        @Model.MaxDrawdown
+
+                    </h4>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- EQUITY CURVE -->
+
+
+    <div class="card shadow-sm mb-4">
+
+
+        <div class="card-header">
+
+
+            <h5 class="mb-0">
+
+
+                <i class="bi bi-graph-up-arrow"></i>
+
+                Equity Curve
+
+
+            </h5>
+
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <canvas id="equityChart"
+                    height="100">
+            </canvas>
+
+
+        </div>
+
+
+    </div>
+    <!-- MONTHLY PERFORMANCE -->
+
+
+    <div class="row g-4 mb-4">
+
+
+        <div class="col-lg-6">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-header">
+
+
+                    <h5 class="mb-0">
+
+                        <i class="bi bi-calendar3"></i>
+
+                        Monthly Performance
+
+                    </h5>
+
+
+                </div>
+
+
+
+                <div class="card-body">
+
+
+                    <canvas id="monthlyChart"
+                            height="220">
+                    </canvas>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- STRATEGY PERFORMANCE -->
+
+
+        <div class="col-lg-6">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-header">
+
+
+                    <h5 class="mb-0">
+
+                        <i class="bi bi-bullseye"></i>
+
+                        Strategy Performance
+
+                    </h5>
+
+
+                </div>
+
+
+
+                <div class="card-body">
+
+
+                    <canvas id="strategyChart"
+                            height="220">
+                    </canvas>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- TRADE RESULT SUMMARY -->
+
+
+    <div class="row g-4 mb-4">
+
+
+        <div class="col-md-6">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body text-center">
+
+
+                    <h6 class="text-muted">
+
+                        Winning Trades
+
+                    </h6>
+
+
+                    <h1 class="text-success">
+
+                        @Model.WinningTrades
+
+                    </h1>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-md-6">
+
+
+            <div class="card shadow-sm">
+
+
+                <div class="card-body text-center">
+
+
+                    <h6 class="text-muted">
+
+                        Losing Trades
+
+                    </h6>
+
+
+                    <h1 class="text-danger">
+
+                        @Model.LosingTrades
+
+                    </h1>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+</div>
+
+
+
+@section Scripts
+{
+
+    <!-- Chart.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+    <script>
+
+
+        // =====================================
+        // EQUITY CURVE
+        // =====================================
+
+
+        const equityLabels =
+            @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                    Model.EquityLabels
+                )
+            );
+
+
+        const equityValues =
+            @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                    Model.EquityValues
+                )
+            );
+
+
+
+        new Chart(
+            document.getElementById(
+                "equityChart"
+            ),
+            {
+
+                type: "line",
+
+                data:
+                {
+
+                    labels: equityLabels,
+
+                    datasets:
+                    [
+                        {
+
+                            label:
+                                "Balance",
+
+                            data:
+                                equityValues,
+
+                            tension:
+                                0.3
+
+                        }
+                    ]
+
+                },
+
+
+                options:
+                {
+
+                    responsive:
+                        true,
+
+
+                    plugins:
+                    {
+
+                        legend:
+                        {
+
+                            display:
+                                true
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+
+
+
+
+
+        // =====================================
+        // MONTHLY PERFORMANCE
+        // =====================================
+
+
+        const monthlyLabels =
+            @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                    Model.MonthlyLabels
+                )
+            );
+
+
+
+        const monthlyValues =
+            @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                    Model.MonthlyProfit
+                )
+            );
+
+
+
+        new Chart(
+            document.getElementById(
+                "monthlyChart"
+            ),
+            {
+
+                type: "bar",
+
+
+                data:
+                {
+
+                    labels:
+                        monthlyLabels,
+
+
+                    datasets:
+                    [
+
+                        {
+
+                            label:
+                                "Monthly P/L",
+
+
+                            data:
+                                monthlyValues
+
+                        }
+
+                    ]
+
+                },
+
+
+                options:
+                {
+
+                    responsive:
+                        true
+
+                }
+
+            });
+
+
+
+
+
+
+
+        // =====================================
+        // STRATEGY PERFORMANCE
+        // =====================================
+
+
+        const strategyLabels =
+            @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                    Model.StrategyLabels
+                )
+            );
+
+
+
+        const strategyValues =
+            @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                    Model.StrategyProfit
+                )
+            );
+
+
+
+        new Chart(
+            document.getElementById(
+                "strategyChart"
+            ),
+            {
+
+                type:
+                    "doughnut",
+
+
+                data:
+                {
+
+                    labels:
+                        strategyLabels,
+
+
+                    datasets:
+                    [
+
+                        {
+
+                            label:
+                                "Strategy",
+
+
+                            data:
+                                strategyValues
+
+                        }
+
+                    ]
+
+                },
+
+
+                options:
+                {
+
+                    responsive:
+                        true
+
+                }
+
+            });
+
+
+
+    </script>
+
+}

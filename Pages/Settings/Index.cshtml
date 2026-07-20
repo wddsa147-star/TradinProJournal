@@ -1,0 +1,837 @@
+@page
+@model TradinProJournal.Pages.Settings.IndexModel
+
+@{
+    ViewData["Title"] = "Settings";
+}
+
+
+<div class="container-fluid">
+
+
+    <!-- HEADER -->
+
+    <div class="mb-4">
+
+        <h2>
+            <i class="bi bi-gear"></i>
+            Settings
+        </h2>
+
+
+        <p class="text-muted">
+            Manage your trading journal preferences
+        </p>
+
+    </div>
+
+
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+
+            @TempData["SuccessMessage"]
+
+        </div>
+    }
+
+
+
+    <form method="post">
+
+
+        <!-- PROFILE -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header">
+
+                <h5>
+                    <i class="bi bi-person"></i>
+                    Profile
+                </h5>
+
+            </div>
+
+
+            <div class="card-body">
+
+
+                <div class="row">
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Username
+                        </label>
+
+
+                        <input class="form-control"
+                               value="@Model.UserName"
+                               readonly />
+
+                    </div>
+
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Email
+                        </label>
+
+
+                        <input class="form-control"
+                               value="@Model.Email"
+                               readonly />
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+
+        <!-- APPEARANCE -->
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header">
+
+                <h5>
+                    <i class="bi bi-palette"></i>
+                    Appearance
+                </h5>
+
+            </div>
+
+
+            <div class="card-body">
+
+
+                <div class="row">
+
+
+                    <div class="col-md-4">
+
+                        <label asp-for="Settings.Theme"
+                               class="form-label">
+                            Theme
+                        </label>
+
+
+                        <select asp-for="Settings.Theme"
+                                class="form-select">
+
+
+                            <option value="Light">
+                                Light
+                            </option>
+
+
+                            <option value="Dark">
+                                Dark
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="col-md-4">
+
+                        <label asp-for="Settings.Language"
+                               class="form-label">
+                            Language
+                        </label>
+
+
+                        <select asp-for="Settings.Language"
+                                class="form-select">
+
+
+                            <option>
+                                English
+                            </option>
+
+
+                            <option>
+                                Sinhala
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="col-md-4">
+
+
+                        <label class="form-label">
+                            Compact View
+                        </label>
+
+
+                        <div class="form-check form-switch">
+
+
+                            <input asp-for="Settings.CompactView"
+                                   class="form-check-input" />
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+
+        <!-- TRADING SETTINGS -->
+
+        <div class="card shadow-sm mb-4">
+
+
+            <div class="card-header">
+
+                <h5>
+                    <i class="bi bi-graph-up"></i>
+                    Trading Preferences
+                </h5>
+
+
+            </div>
+
+
+
+            <div class="card-body">
+
+
+                <div class="row g-3">
+
+
+                    <div class="col-md-3">
+
+
+                        <label asp-for="Settings.Currency"
+                               class="form-label">
+                            Currency
+                        </label>
+
+
+                        <select asp-for="Settings.Currency"
+                                class="form-select">
+
+
+                            <option>
+                                USD
+                            </option>
+
+
+                            <option>
+                                EUR
+                            </option>
+
+
+                            <option>
+                                LKR
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+
+                    <div class="col-md-3">
+
+
+                        <label asp-for="Settings.TimeZone"
+                               class="form-label">
+                            Time Zone
+                        </label>
+
+
+                        <input asp-for="Settings.TimeZone"
+                               class="form-control" />
+
+
+                    </div>
+
+
+
+                    <div class="col-md-3">
+
+
+                        <label asp-for="Settings.DefaultMarket"
+                               class="form-label">
+                            Default Market
+                        </label>
+
+
+                        <input asp-for="Settings.DefaultMarket"
+                               class="form-control" />
+
+
+                    </div>
+
+
+
+                    <div class="col-md-3">
+
+
+                        <label asp-for="Settings.DefaultAccount"
+                               class="form-label">
+                            Default Account
+                        </label>
+
+
+                        <input asp-for="Settings.DefaultAccount"
+                               class="form-control" />
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>        <!-- RISK MANAGEMENT -->
+
+        <div class="card shadow-sm mb-4">
+
+
+            <div class="card-header">
+
+                <h5>
+                    <i class="bi bi-shield-check"></i>
+                    Risk Management
+                </h5>
+
+            </div>
+
+
+
+            <div class="card-body">
+
+
+                <div class="row g-3">
+
+
+                    <div class="col-md-4">
+
+                        <label asp-for="Settings.DefaultRiskPercent"
+                               class="form-label">
+
+                            Default Risk %
+
+                        </label>
+
+
+                        <input asp-for="Settings.DefaultRiskPercent"
+                               class="form-control"
+                               type="number"
+                               step="0.01" />
+
+                    </div>
+
+
+
+                    <div class="col-md-4">
+
+                        <label asp-for="Settings.DefaultAccountBalance"
+                               class="form-label">
+
+                            Default Account Balance
+
+                        </label>
+
+
+                        <input asp-for="Settings.DefaultAccountBalance"
+                               class="form-control"
+                               type="number"
+                               step="0.01" />
+
+                    </div>
+
+
+
+                    <div class="col-md-4">
+
+
+                        <label class="form-label">
+
+                            Auto Calculate Risk
+
+                        </label>
+
+
+                        <div class="form-check form-switch">
+
+
+                            <input asp-for="Settings.AutoCalculateRisk"
+                                   class="form-check-input" />
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- NOTIFICATIONS -->
+
+
+        <div class="card shadow-sm mb-4">
+
+
+            <div class="card-header">
+
+                <h5>
+
+                    <i class="bi bi-bell"></i>
+
+                    Notifications
+
+                </h5>
+
+
+            </div>
+
+
+
+            <div class="card-body">
+
+
+                <div class="row">
+
+
+                    <div class="col-md-3">
+
+                        <div class="form-check form-switch">
+
+                            <input asp-for="Settings.EnableNotifications"
+                                   class="form-check-input" />
+
+                            <label class="form-check-label">
+
+                                Enable Notifications
+
+                            </label>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="col-md-3">
+
+
+                        <div class="form-check form-switch">
+
+
+                            <input asp-for="Settings.DailyReminder"
+                                   class="form-check-input" />
+
+
+                            <label class="form-check-label">
+
+                                Daily Reminder
+
+                            </label>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="col-md-3">
+
+
+                        <div class="form-check form-switch">
+
+
+                            <input asp-for="Settings.WeeklyReviewReminder"
+                                   class="form-check-input" />
+
+
+                            <label class="form-check-label">
+
+                                Weekly Review
+
+                            </label>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="col-md-3">
+
+
+                        <div class="form-check form-switch">
+
+
+                            <input asp-for="Settings.TradeReviewReminder"
+                                   class="form-check-input" />
+
+
+                            <label class="form-check-label">
+
+                                Trade Review
+
+                            </label>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- BACKUP SETTINGS -->
+
+
+        <div class="card shadow-sm mb-4">
+
+
+            <div class="card-header">
+
+
+                <h5>
+
+                    <i class="bi bi-cloud-arrow-up"></i>
+
+                    Backup
+
+                </h5>
+
+
+            </div>
+
+
+
+
+            <div class="card-body">
+
+
+                <div class="row g-3">
+
+
+                    <div class="col-md-4">
+
+
+                        <div class="form-check form-switch">
+
+
+                            <input asp-for="Settings.AutoBackup"
+                                   class="form-check-input" />
+
+
+                            <label class="form-check-label">
+
+                                Automatic Backup
+
+                            </label>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="col-md-4">
+
+
+                        <label asp-for="Settings.BackupFrequencyDays"
+                               class="form-label">
+
+                            Backup Frequency (Days)
+
+                        </label>
+
+
+                        <input asp-for="Settings.BackupFrequencyDays"
+                               class="form-control"
+                               type="number" />
+
+
+                    </div>
+
+
+
+                    <div class="col-md-4">
+
+
+                        <label asp-for="Settings.BackupLocation"
+                               class="form-label">
+
+                            Backup Location
+
+                        </label>
+
+
+                        <input asp-for="Settings.BackupLocation"
+                               class="form-control" />
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>        <!-- DISPLAY SETTINGS -->
+
+
+        <div class="card shadow-sm mb-4">
+
+
+            <div class="card-header">
+
+
+                <h5>
+
+                    <i class="bi bi-display"></i>
+
+                    Display Preferences
+
+                </h5>
+
+
+            </div>
+
+
+
+            <div class="card-body">
+
+
+                <div class="row">
+
+
+                    <div class="col-md-4">
+
+
+                        <div class="form-check form-switch">
+
+
+                            <input asp-for="Settings.ShowProfitLoss"
+                                   class="form-check-input" />
+
+
+                            <label class="form-check-label">
+
+                                Show Profit / Loss
+
+                            </label>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+
+                    <div class="col-md-4">
+
+
+                        <div class="form-check form-switch">
+
+
+                            <input asp-for="Settings.ShowCharts"
+                                   class="form-check-input" />
+
+
+                            <label class="form-check-label">
+
+                                Show Charts
+
+                            </label>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+
+                    <div class="col-md-4">
+
+
+                        <div class="form-check form-switch">
+
+
+                            <input asp-for="Settings.CompactView"
+                                   class="form-check-input" />
+
+
+                            <label class="form-check-label">
+
+                                Compact Layout
+
+                            </label>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- SAVE BUTTON -->
+
+
+        <div class="d-flex justify-content-end mb-5">
+
+
+            <button type="submit"
+                    class="btn btn-primary btn-lg">
+
+
+                <i class="bi bi-save"></i>
+
+                Save Settings
+
+
+            </button>
+
+
+        </div>
+
+
+
+    </form>
+
+
+</div>
+
+
+
+@section Scripts
+{
+
+    <partial name="_ValidationScriptsPartial" />
+
+
+    <script>
+
+
+        // Theme Preview
+
+        const theme =
+            document.getElementById(
+                "Settings_Theme"
+            );
+
+
+        if(theme)
+        {
+
+            theme.addEventListener(
+                "change",
+                function()
+                {
+
+                    if(this.value === "Dark")
+                    {
+
+                        document.body.classList.add(
+                            "dark-mode"
+                        );
+
+                    }
+                    else
+                    {
+
+                        document.body.classList.remove(
+                            "dark-mode"
+                        );
+
+                    }
+
+                });
+
+        }
+
+
+    </script>
+
+}

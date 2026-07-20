@@ -1,0 +1,180 @@
+@page
+@model TradinProJournal.Pages.Profile.IndexModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <img src="@Model.CurrentUser.ProfileImage"
+                         class="rounded-circle mb-3"
+                         style="width:160px;height:160px;object-fit:cover;" />
+
+                    <h3 class="mb-1">
+                        @Model.CurrentUser.FullName
+                    </h3>
+
+                    <p class="text-muted">
+                        @Model.CurrentUser.Email
+                    </p>
+
+                    <hr />
+
+                    <div class="row text-start">
+
+                        <div class="col-12 mb-3">
+
+                            <strong>Country</strong>
+
+                            <br />
+
+                            @Model.CurrentUser.Country
+
+                        </div>
+
+                        <div class="col-12 mb-3">
+
+                            <strong>Preferred Market</strong>
+
+                            <br />
+
+                            @Model.CurrentUser.PreferredMarket
+
+                        </div>
+
+                        <div class="col-12 mb-3">
+
+                            <strong>Currency</strong>
+
+                            <br />
+
+                            @Model.CurrentUser.Currency
+
+                        </div>
+
+                        <div class="col-12 mb-3">
+
+                            <strong>Theme</strong>
+
+                            <br />
+
+                            @Model.CurrentUser.PreferredTheme
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <strong>Joined</strong>
+
+                            <br />
+
+                            @Model.CurrentUser.CreatedAt.ToString("dd MMM yyyy")
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0">
+
+                        Profile Information
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table">
+
+                        <tr>
+                            <th width="220">Full Name</th>
+                            <td>@Model.CurrentUser.FullName</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>@Model.CurrentUser.Email</td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone Number</th>
+                            <td>@Model.CurrentUser.PhoneNumber</td>
+                        </tr>
+
+                        <tr>
+                            <th>Country</th>
+                            <td>@Model.CurrentUser.Country</td>
+                        </tr>
+
+                        <tr>
+                            <th>Preferred Market</th>
+                            <td>@Model.CurrentUser.PreferredMarket</td>
+                        </tr>
+
+                        <tr>
+                            <th>Currency</th>
+                            <td>@Model.CurrentUser.Currency</td>
+                        </tr>
+
+                        <tr>
+                            <th>Theme</th>
+                            <td>@Model.CurrentUser.PreferredTheme</td>
+                        </tr>
+
+                        <tr>
+                            <th>Account Created</th>
+                            <td>@Model.CurrentUser.CreatedAt.ToString("dd MMM yyyy")</td>
+                        </tr>
+
+                    </table>
+
+                    <hr />
+
+                    <a asp-page="/Profile/Edit"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                        Edit Profile
+
+                    </a>
+
+                    <a asp-page="/Profile/ChangePassword"
+                       class="btn btn-warning">
+
+                        <i class="bi bi-key"></i>
+
+                        Change Password
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

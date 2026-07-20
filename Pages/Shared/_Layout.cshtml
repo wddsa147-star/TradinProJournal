@@ -1,0 +1,416 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.EntityFrameworkCore
+@using TradinProJournal.Data
+@using TradinProJournal.Models
+
+@inject UserManager<ApplicationUser> UserManager
+@inject ApplicationDbContext DbContext
+
+
+@{
+    string theme = "Light";
+
+
+    if (User.Identity?.IsAuthenticated == true)
+    {
+        var userId =
+            UserManager.GetUserId(User);
+
+
+        var settings =
+            DbContext.UserSettings
+            .FirstOrDefault(x =>
+                x.UserId == userId);
+
+
+        if (settings != null)
+        {
+            theme = settings.Theme;
+        }
+    }
+}
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+
+    <title>
+        @ViewData["Title"] -
+        TradinProJournal
+    </title>
+
+
+
+    <!-- Bootstrap -->
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+
+
+    <!-- Bootstrap Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+</head>
+
+
+
+<body class="@(theme == "Dark" ? "dark-mode" : "")">
+
+
+
+<header>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+
+<div class="container-fluid">
+
+
+<a class="navbar-brand"
+   asp-page="/Index">
+
+    <i class="bi bi-graph-up-arrow"></i>
+
+    TradinProJournal
+
+</a>
+
+
+
+<button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu">
+
+
+<span class="navbar-toggler-icon"></span>
+
+
+</button>
+
+
+
+
+<div class="collapse navbar-collapse"
+     id="navbarMenu">
+
+
+
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+
+
+@if(User.Identity?.IsAuthenticated == true)
+{
+
+
+<li class="nav-item">
+
+<a class="nav-link"
+   asp-page="/Dashboard">
+
+<i class="bi bi-speedometer2"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+
+
+
+<li class="nav-item">
+
+<a class="nav-link"
+   asp-page="/Trades/TradeHistory">
+
+<i class="bi bi-clock-history"></i>
+
+Trades
+
+</a>
+
+</li>
+
+
+
+
+
+<li class="nav-item">
+
+<a class="nav-link"
+   asp-page="/Analytics/Index">
+
+<i class="bi bi-bar-chart"></i>
+
+Analytics
+
+</a>
+
+</li>
+
+
+
+
+
+<li class="nav-item">
+
+<a class="nav-link"
+   asp-page="/Reports/Index">
+
+<i class="bi bi-file-earmark-text"></i>
+
+Reports
+
+</a>
+
+</li>
+
+
+
+
+
+<li class="nav-item">
+
+<a class="nav-link"
+   asp-page="/AI/Index">
+
+<i class="bi bi-robot"></i>
+
+AI Coach
+
+</a>
+
+</li>
+
+
+
+
+
+<li class="nav-item">
+
+<a class="nav-link"
+   asp-page="/Settings/Index">
+
+<i class="bi bi-gear"></i>
+
+Settings
+
+</a>
+
+</li>
+
+
+
+}
+
+
+
+</ul>
+
+
+
+
+
+<ul class="navbar-nav">
+
+
+@if(User.Identity?.IsAuthenticated == true)
+{
+
+
+<li class="nav-item dropdown">
+
+
+<a class="nav-link dropdown-toggle"
+   href="#"
+   role="button"
+   data-bs-toggle="dropdown">
+
+
+<i class="bi bi-person-circle"></i>
+
+@User.Identity.Name
+
+
+</a>
+
+
+
+<ul class="dropdown-menu dropdown-menu-end">
+
+
+<li>
+
+<a class="dropdown-item"
+   asp-area="Identity"
+   asp-page="/Account/Manage/Index">
+
+Profile
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<form method="post"
+      asp-area="Identity"
+      asp-page="/Account/Logout">
+
+
+<button class="dropdown-item">
+
+Logout
+
+</button>
+
+
+</form>
+
+</li>
+
+
+</ul>
+
+
+</li>
+
+
+}
+else
+{
+
+
+<li class="nav-item">
+
+<a class="nav-link"
+   asp-area="Identity"
+   asp-page="/Account/Login">
+
+Login
+
+</a>
+
+
+</li>
+
+
+
+<li class="nav-item">
+
+<a class="nav-link"
+   asp-area="Identity"
+   asp-page="/Account/Register">
+
+Register
+
+</a>
+
+
+</li>
+
+
+}
+
+
+
+</ul>
+
+
+
+</div>
+
+
+</div>
+
+
+</nav>
+
+
+</header>
+
+
+
+
+
+<div class="container-fluid">
+
+
+<main role="main"
+      class="pb-3">
+
+
+@RenderBody()
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+<footer class="border-top footer text-muted">
+
+
+<div class="container">
+
+
+© @DateTime.Now.Year -
+TradinProJournal
+
+</div>
+
+
+</footer>
+
+
+
+
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="~/js/site.js"
+        asp-append-version="true"></script>
+
+
+
+
+@await RenderSectionAsync(
+    "Scripts",
+    required: false)
+
+</body>
+
+</html>

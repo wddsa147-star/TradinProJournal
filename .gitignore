@@ -1,0 +1,12 @@
+wwwroot/uploads/
+*.zip
+*.logbin/
+obj/
+
+*.db
+*.sqlite
+*.sqlite3
+
+appsettings.Development.json
+
+.vs/

@@ -1,0 +1,478 @@
+/* ==========================================
+   TradinProJournal Professional Dashboard
+========================================== */
+
+body {
+    background: #f5f7fb;
+}
+
+/* ===============================
+   Dashboard Header
+=============================== */
+
+.dashboard-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #222;
+}
+
+.dashboard-subtitle {
+    color: #888;
+    font-size: 15px;
+}
+
+/* ===============================
+   Cards
+=============================== */
+
+.analytics-card {
+
+    border: none;
+
+    border-radius: 18px;
+
+    transition: .30s;
+
+    overflow: hidden;
+
+    background: #fff;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.analytics-card:hover{
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.15);
+
+}
+
+.analytics-card .card-body{
+
+    padding:25px;
+
+}
+
+.analytics-card h6{
+
+    color:#888;
+
+    font-size:14px;
+
+    margin-bottom:10px;
+
+}
+
+.analytics-card h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.analytics-card h3{
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+.analytics-card h4{
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+/* ===============================
+   Card Header
+=============================== */
+
+.card-header{
+
+    font-weight:600;
+
+    font-size:17px;
+
+}
+
+/* ===============================
+   Chart Cards
+=============================== */
+
+.card canvas{
+
+    width:100% !important;
+
+    height:350px !important;
+
+}
+
+/* ===============================
+   Tables
+=============================== */
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table th{
+
+    font-weight:700;
+
+    color:#444;
+
+}
+
+.table td{
+
+    vertical-align:middle;
+
+}
+
+.table-hover tbody tr{
+
+    transition:.25s;
+
+}
+
+.table-hover tbody tr:hover{
+
+    background:#eef5ff;
+
+}
+
+/* ===============================
+   Success / Danger
+=============================== */
+
+.text-success{
+
+    font-weight:700;
+
+}
+
+.text-danger{
+
+    font-weight:700;
+
+}
+
+/* ===============================
+   Buttons
+=============================== */
+
+.btn{
+
+    border-radius:10px;
+
+    transition:.30s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* ===============================
+   Shadows
+=============================== */
+
+.shadow{
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08)!important;
+
+}/* ==========================================
+   Responsive Layout
+========================================== */
+
+.container-fluid{
+    padding-top:20px;
+    padding-bottom:40px;
+}
+
+.row{
+    margin-bottom:10px;
+}
+
+/* ==========================================
+   Chart Cards
+========================================== */
+
+.chart-card{
+
+    border-radius:18px;
+
+    border:none;
+
+    overflow:hidden;
+
+    background:#fff;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+
+}
+
+.chart-card .card-body{
+
+    padding:25px;
+
+}
+
+/* ==========================================
+   Table Card
+========================================== */
+
+.table-card{
+
+    border:none;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+}
+
+.table thead{
+
+    background:#f8f9fa;
+
+}
+
+.table thead th{
+
+    border:none;
+
+}
+
+.table tbody td{
+
+    padding:15px;
+
+}
+
+/* ==========================================
+   Profit / Loss Colors
+========================================== */
+
+.profit{
+
+    color:#198754;
+
+    font-weight:700;
+
+}
+
+.loss{
+
+    color:#dc3545;
+
+    font-weight:700;
+
+}
+
+/* ==========================================
+   Card Animation
+========================================== */
+
+.card{
+
+    transition:.3s ease;
+
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/* ==========================================
+   Scrollbar
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f3f3f3;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#b8b8b8;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#8f8f8f;
+
+}
+
+/* ==========================================
+   Dashboard Spacing
+========================================== */
+
+.card{
+
+    margin-bottom:25px;
+
+}
+
+canvas{
+
+    max-width:100%;
+
+}
+
+/* ==========================================
+   Mobile Responsive
+========================================== */
+
+@media(max-width:992px){
+
+.analytics-card{
+
+margin-bottom:20px;
+
+}
+
+.card canvas{
+
+height:300px!important;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.analytics-card h2{
+
+font-size:26px;
+
+}
+
+.analytics-card h3{
+
+font-size:22px;
+
+}
+
+.analytics-card h4{
+
+font-size:20px;
+
+}
+
+.card-body{
+
+padding:18px;
+
+}
+
+.table{
+
+font-size:14px;
+
+}
+
+.card canvas{
+
+height:260px!important;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.container-fluid{
+
+padding:15px;
+
+}
+
+.dashboard-title{
+
+font-size:24px;
+
+}
+
+.dashboard-subtitle{
+
+font-size:13px;
+
+}
+
+.btn{
+
+width:100%;
+
+}
+
+.card canvas{
+
+height:220px!important;
+
+}
+
+}
+
+/* ==========================================
+   Dark Mode Ready
+========================================== */
+
+.dark-mode{
+
+    background:#121212;
+
+    color:#fff;
+
+}
+
+.dark-mode .card{
+
+    background:#1f1f1f;
+
+    color:#fff;
+
+}
+
+.dark-mode .table{
+
+    color:#fff;
+
+}
+
+.dark-mode .table thead{
+
+    background:#2c2c2c;
+
+}
+
+.dark-mode .card-header{
+
+    border-bottom:1px solid #444;
+
+}
