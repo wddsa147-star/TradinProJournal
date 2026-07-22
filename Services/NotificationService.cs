@@ -1,269 +1,102 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using TradinProJournal.Data;
 using TradinProJournal.Models;
 
 namespace TradinProJournal.Services
 {
-    public class NotificationService
+    public class NotificationService : INotificationService
     {
         private readonly ApplicationDbContext _context;
 
-
-        public NotificationService(
-            ApplicationDbContext context)
+        public NotificationService(ApplicationDbContext context)
         {
             _context = context;
         }
 
-
-
-        // ==========================================
-        // CREATE NOTIFICATION
-        // ==========================================
-
-        public async Task CreateAsync(
-            string userId,
-            string title,
-            string message,
-            string type = "Info",
-            bool important = false,
-            string? link = null)
+        public async Task<List<Notification>> GetUserNotificationsAsync(string userId, int count = 20)
         {
+            return await _context.Notifications
+                .Where(n => n.UserId == userId)
+                .OrderByDescending(n => n.CreatedAt)
+                .Take(count)
+                .ToListAsync();
+        }
 
+        public async Task<int> GetUnreadCountAsync(string userId)
+        {
+            return await _context.Notifications
+                .CountAsync(n => n.UserId == userId && !n.IsRead);
+        }
+
+        public async Task CreateNotificationAsync(string userId, string title, string message, string type = "Info", string? targetUrl = null)
+        {
             var notification = new Notification
             {
                 UserId = userId,
-
                 Title = title,
-
                 Message = message,
-
                 Type = type,
-
-                IsImportant = important,
-
-                Link = link,
-
-                CreatedAt = DateTime.UtcNow
+                IsRead = false,
+                CreatedAt = DateTime.UtcNow,
+                TargetUrl = targetUrl
             };
 
-
-            await _context.Notifications
-                .AddAsync(notification);
-
-
+            _context.Notifications.Add(notification);
             await _context.SaveChangesAsync();
         }
 
-
-
-
-
-        // ==========================================
-        // GET USER NOTIFICATIONS
-        // ==========================================
-
-        public async Task<List<Notification>>
-            GetUserNotificationsAsync(
-                string userId)
+        public async Task<bool> MarkAsReadAsync(int notificationId, string userId)
         {
+            var notification = await _context.Notifications
+                .FirstOrDefaultAsync(n => n.Id == notificationId && n.UserId == userId);
 
-            return await _context.Notifications
-                .Where(x =>
-                    x.UserId == userId)
-
-                .OrderByDescending(x =>
-                    x.CreatedAt)
-
-                .ToListAsync();
-        }
-
-
-
-
-
-        // ==========================================
-        // GET UNREAD COUNT
-        // ==========================================
-
-        public async Task<int>
-            GetUnreadCountAsync(
-                string userId)
-        {
-
-            return await _context.Notifications
-
-                .Where(x =>
-                    x.UserId == userId
-                    &&
-                    !x.IsRead)
-
-                .CountAsync();
-        }
-
-
-
-
-
-        // ==========================================
-        // MARK AS READ
-        // ==========================================
-
-        public async Task MarkAsReadAsync(
-            int id,
-            string userId)
-        {
-
-            var notification =
-                await _context.Notifications
-                .FirstOrDefaultAsync(x =>
-                    x.Id == id
-                    &&
-                    x.UserId == userId);
-
-
-
-            if(notification == null)
-                return;
-
-
-
-            notification.IsRead = true;
-
-
-            notification.ReadAt =
-                DateTime.UtcNow;
-
-
-
-            await _context.SaveChangesAsync();
-        }
-
-
-
-
-
-        // ==========================================
-        // MARK ALL READ
-        // ==========================================
-
-        public async Task MarkAllReadAsync(
-            string userId)
-        {
-
-            var notifications =
-                await _context.Notifications
-
-                .Where(x =>
-                    x.UserId == userId
-                    &&
-                    !x.IsRead)
-
-                .ToListAsync();
-
-
-
-            foreach(var item in notifications)
+            if (notification == null)
             {
-                item.IsRead = true;
-
-                item.ReadAt =
-                    DateTime.UtcNow;
+                return false;
             }
 
+            notification.IsRead = true;
+            await _context.SaveChangesAsync();
+            return true;
+        }
 
+        public async Task<bool> MarkAllAsReadAsync(string userId)
+        {
+            var unreadNotifications = await _context.Notifications
+                .Where(n => n.UserId == userId && !n.IsRead)
+                .ToListAsync();
+
+            if (!unreadNotifications.Any())
+            {
+                return false;
+            }
+
+            foreach (var notification in unreadNotifications)
+            {
+                notification.IsRead = true;
+            }
 
             await _context.SaveChangesAsync();
+            return true;
         }
 
-
-
-
-
-        // ==========================================
-        // DELETE
-        // ==========================================
-
-        public async Task DeleteAsync(
-            int id,
-            string userId)
+        public async Task<bool> DeleteNotificationAsync(int notificationId, string userId)
         {
+            var notification = await _context.Notifications
+                .FirstOrDefaultAsync(n => n.Id == notificationId && n.UserId == userId);
 
-            var notification =
-                await _context.Notifications
-                .FirstOrDefaultAsync(x =>
-                    x.Id == id
-                    &&
-                    x.UserId == userId);
+            if (notification == null)
+            {
+                return false;
+            }
 
-
-
-            if(notification == null)
-                return;
-
-
-
-            _context.Notifications
-                .Remove(notification);
-
-
-
+            _context.Notifications.Remove(notification);
             await _context.SaveChangesAsync();
-        }
-
-
-
-
-
-        // ==========================================
-        // AUTO DAILY REVIEW ALERT
-        // ==========================================
-
-        public async Task CreateDailyReviewAsync(
-            string userId)
-        {
-
-            await CreateAsync(
-                userId,
-
-                "Daily Trading Review",
-
-                "Remember to review today's trades and psychology.",
-
-                "Reminder",
-
-                true,
-
-                "/Trades/TradeHistory"
-            );
-        }
-
-
-
-
-
-        // ==========================================
-        // AI COACH ALERT
-        // ==========================================
-
-        public async Task CreateAIReviewAlertAsync(
-            string userId,
-            int tradeId)
-        {
-
-            await CreateAsync(
-                userId,
-
-                "AI Trade Review Ready",
-
-                "Your AI trading analysis is available.",
-
-                "AI",
-
-                false,
-
-                $"/AI/Review/{tradeId}"
-            );
+            return true;
         }
     }
 }

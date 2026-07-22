@@ -1,66 +1,25 @@
-using System.ComponentModel.DataAnnotations;
+using System;
 
-namespace TradinProJournal.Models
+namespace TradinProJournal.Core.Models
 {
     public class ErrorLog
     {
         public int Id { get; set; }
-
-
-
-        // ==========================================
-        // ERROR INFORMATION
-        // ==========================================
-
-        [Required]
-        [StringLength(100)]
-        public string ErrorType { get; set; } = string.Empty;
-
-
-
-        [Required]
-        [StringLength(1000)]
-        public string Message { get; set; } = string.Empty;
-
-
-
-        [StringLength(3000)]
-        public string? StackTrace { get; set; }
-
-
-
-        // ==========================================
-        // USER / REQUEST
-        // ==========================================
-
         public string? UserId { get; set; }
+        public string Message { get; set; } = string.Empty;
+        public string? StackTrace { get; set; }
+        public string Source { get; set; } = string.Empty;
 
-
-
-        [StringLength(500)]
+        // Enterprise Diagnostic Properties
+        public string? ExceptionType { get; set; }
+        public string? CorrelationId { get; set; }
         public string? RequestPath { get; set; }
+        public string? HttpMethod { get; set; }
+        public string? BrowserInfo { get; set; }
+        public string Severity { get; set; } = "Error"; // Error, Warning, Critical
+        public bool IsResolved { get; set; } = false;
+        public string? ResolutionNote { get; set; }
 
-
-
-        [StringLength(50)]
-        public string? RequestMethod { get; set; }
-
-
-
-        // ==========================================
-        // STATUS
-        // ==========================================
-
-        public bool IsResolved { get; set; }
-            = false;
-
-
-
-        // ==========================================
-        // DATE
-        // ==========================================
-
-        public DateTime CreatedAt { get; set; }
-            = DateTime.UtcNow;
+        public DateTime Timestamp { get; set; } = DateTime.UtcNow;
     }
 }

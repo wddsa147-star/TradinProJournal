@@ -1,0 +1,113 @@
+@page
+@model TradinProJournal.Pages.Trades.CreateModel
+@{
+    ViewData["Title"] = "Log New Trade";
+}
+
+<div class="container-fluid p-0">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h4 class="fw-bold m-0 text-white"><i class="bi bi-plus-circle me-2 text-primary"></i>Log New Trade</h4>
+            <span class="small text-muted">Record a new trade execution into your trading journal.</span>
+        </div>
+        <div>
+            <a href="/Trades/Index" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Back to Journal
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card glass-card p-4">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger bg-danger bg-opacity-25 text-white border-danger mb-4">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Please correct the validation errors below.
+                    </div>
+                }
+
+                <form method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Trade.Symbol" class="form-label text-muted small">Symbol / Asset</label>
+                            <input asp-for="Trade.Symbol" class="form-control bg-dark text-white border-secondary" placeholder="e.g., AAPL, EURUSD, BTC" />
+                            <span asp-validation-for="Trade.Symbol" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Trade.Type" class="form-label text-muted small">Trade Type</label>
+                            <select asp-for="Trade.Type" class="form-select bg-dark text-white border-secondary" asp-items="Html.GetEnumSelectList<TradinProJournal.Models.TradeType>()"></select>
+                            <span asp-validation-for="Trade.Type" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Trade.EntryPrice" class="form-label text-muted small">Entry Price</label>
+                            <input asp-for="Trade.EntryPrice" type="number" step="any" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Trade.EntryPrice" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Trade.ExitPrice" class="form-label text-muted small">Exit Price (Optional)</label>
+                            <input asp-for="Trade.ExitPrice" type="number" step="any" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Trade.ExitPrice" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Trade.Quantity" class="form-label text-muted small">Quantity / Size</label>
+                            <input asp-for="Trade.Quantity" type="number" step="any" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Trade.Quantity" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Trade.EntryDate" class="form-label text-muted small">Entry Date & Time</label>
+                            <input asp-for="Trade.EntryDate" type="datetime-local" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Trade.EntryDate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Trade.ExitDate" class="form-label text-muted small">Exit Date & Time (Optional)</label>
+                            <input asp-for="Trade.ExitDate" type="datetime-local" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Trade.ExitDate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Trade.Commission" class="form-label text-muted small">Commission / Fees</label>
+                            <input asp-for="Trade.Commission" type="number" step="any" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Trade.Commission" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Trade.Status" class="form-label text-muted small">Status</label>
+                            <select asp-for="Trade.Status" class="form-select bg-dark text-white border-secondary" asp-items="Html.GetEnumSelectList<TradinProJournal.Models.TradeStatus>()"></select>
+                            <span asp-validation-for="Trade.Status" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Trade.Strategy" class="form-label text-muted small">Trading Strategy</label>
+                            <input asp-for="Trade.Strategy" class="form-control bg-dark text-white border-secondary" placeholder="e.g., Breakout, Mean Reversion" />
+                            <span asp-validation-for="Trade.Strategy" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Trade.Notes" class="form-label text-muted small">Journal Notes & Psychology</label>
+                            <textarea asp-for="Trade.Notes" rows="4" class="form-control bg-dark text-white border-secondary" placeholder="Reflections on setup, execution, and emotions..."></textarea>
+                            <span asp-validation-for="Trade.Notes" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="/Trades/Index" class="btn btn-outline-secondary px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary fw-bold px-4">
+                            <i class="bi bi-check-lg me-1"></i>Save Trade
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

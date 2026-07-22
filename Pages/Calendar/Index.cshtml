@@ -1,0 +1,97 @@
+@page
+@model TradinProJournal.Pages.Calendar.IndexModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Trading Calendar";
+    
+    int prevMonth = Model.Month == 1 ? 12 : Model.Month - 1;
+    int prevYear = Model.Month == 1 ? Model.Year - 1 : Model.Year;
+    int nextMonth = Model.Month == 12 ? 1 : Model.Month + 1;
+    int nextYear = Model.Month == 12 ? Model.Year + 1 : Model.Year;
+}
+
+<div class="space-y-6">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-xl font-bold">@CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(Model.Month) @Model.Year</h2>
+            <div class="flex flex-wrap gap-4 text-xs text-slate-400 mt-1">
+                <span>Trades: <strong class="text-slate-200">@Model.Calendar.TotalTrades</strong></span>
+                <span>P&L: <strong class="@(Model.Calendar.MonthlyNetPnL >= 0 ? "text-emerald-400" : "text-rose-400")">@(Model.Calendar.MonthlyNetPnL >= 0 ? "+" : "")$@Model.Calendar.MonthlyNetPnL.ToString("N2")</strong></span>
+                <span>Win Days: <strong class="text-emerald-400">@Model.Calendar.WinningDays</strong></span>
+                <span>Loss Days: <strong class="text-rose-400">@Model.Calendar.LosingDays</strong></span>
+            </div>
+        </div>
+        <div class="flex gap-2">
+            <a asp-page="./Index" asp-route-year="@prevYear" asp-route-month="@prevMonth" aria-label="Previous month" title="Previous month" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-200">
+                <i class="fa-solid fa-chevron-left"></i>
+            </a>
+            <a asp-page="./Index" asp-route-year="@DateTime.UtcNow.Year" asp-route-month="@DateTime.UtcNow.Month" aria-label="Current month" title="Today" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-200">
+                Today
+            </a>
+            <a asp-page="./Index" asp-route-year="@nextYear" asp-route-month="@nextMonth" aria-label="Next month" title="Next month" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-200">
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="card-custom overflow-hidden p-0">
+        <div class="grid grid-cols-7 bg-[#131b2e] border-b border-slate-800 text-center text-xs font-semibold text-slate-400 py-3">
+            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+        <div class="grid grid-cols-7 auto-rows-fr bg-slate-900 gap-[1px]">
+            @foreach (var day in Model.Calendar.Days)
+            {
+                bool isToday = day.Date.Date == Model.UserToday;
+                string todayRing = isToday ? "ring-2 ring-blue-500 ring-inset z-10" : "";
+                string pnlColor = day.NetPnL > 0 ? "text-emerald-400" : day.NetPnL < 0 ? "text-rose-400" : "text-slate-400";
+
+                @if (day.HasTrades)
+                {
+                    <a asp-page="/Trades/History" asp-route-date="@day.Date.ToString("yyyy-MM-dd")" 
+                       title="@($"{day.TotalTrades} Trades | Net: ${(day.NetPnL >= 0 ? "+" : "")}{day.NetPnL:N2}")"
+                       class="min-h-[100px] md:min-h-[120px] bg-[#0b0f19] p-3 flex flex-col justify-between hover:bg-slate-800/60 transition group @todayRing">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-medium @(day.IsCurrentMonth ? "text-slate-400 group-hover:text-slate-200" : "text-slate-700")">@day.Date.Day</span>
+                            <div class="flex items-center gap-1">
+                                @if (day.Drawdown > 0)
+                                {
+                                    <span class="text-[9px] px-1 bg-orange-500/20 text-orange-400 rounded">DD $@day.Drawdown.ToString("N0")</span>
+                                }
+                                @if (day.ScreenshotCount > 0)
+                                {
+                                    <span class="text-[10px]" title="@day.ScreenshotCount screenshots">📷</span>
+                                }
+                                @if (!string.IsNullOrEmpty(day.PsychologyStatus))
+                                {
+                                    <span class="text-[10px]" title="@day.PsychologyStatus">🧠</span>
+                                }
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold @pnlColor">
+                                @(day.NetPnL >= 0 ? "+" : "")$@day.NetPnL.ToString("N2")
+                            </div>
+                            <span class="text-[10px] text-slate-400 block">@day.TotalTrades Trades</span>
+                            <span class="text-[10px] text-slate-500 block">@day.WinRate.ToString("N1")% Win</span>
+                        </div>
+                    </a>
+                }
+                else
+                {
+                    <div class="min-h-[100px] md:min-h-[120px] bg-[#0b0f19] p-3 flex flex-col justify-between @todayRing">
+                        <span class="text-xs font-medium @(day.IsCurrentMonth ? "text-slate-500" : "text-slate-700")">@day.Date.Day</span>
+                        @if (day.IsCurrentMonth)
+                        {
+                            <span class="text-xs text-slate-700">No Activity</span>
+                        }
+                        else
+                        {
+                            <span></span>
+                        }
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

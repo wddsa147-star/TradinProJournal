@@ -1,0 +1,157 @@
+@page
+@model TradinProJournal.Pages.Trades.EditModel
+@{
+    ViewData["Title"] = "Edit Trade";
+}
+
+<div class="container-fluid p-0">
+    <!-- Title & Header -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h4 class="fw-bold m-0 text-white"><i class="bi bi-pencil-square me-2 text-primary"></i>Edit Trade #@Model.Id</h4>
+            <span class="small text-muted">Update parameters, notes, or execution details for this trade.</span>
+        </div>
+        <div>
+            <a href="/Trades/Index" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Back to Journal
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="card glass-card p-4">
+                <form method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="Input.ExistingScreenshotUrl" />
+
+                    <!-- Basic Information -->
+                    <h5 class="fw-bold mb-3 border-bottom border-secondary border-opacity-25 pb-2 text-white">
+                        <i class="bi bi-info-circle me-2 text-primary"></i>Trade Parameters
+                    </h5>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="Input.Symbol" class="form-label text-muted small">Symbol / Asset</label>
+                            <input asp-for="Input.Symbol" class="form-control bg-dark text-white border-secondary" required />
+                            <span asp-validation-for="Input.Symbol" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Input.Type" class="form-label text-muted small">Trade Type</label>
+                            <select asp-for="Input.Type" class="form-select bg-dark text-white border-secondary" asp-items="Html.GetEnumSelectList<TradinProJournal.Models.TradeType>()"></select>
+                            <span asp-validation-for="Input.Type" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Input.Status" class="form-label text-muted small">Status</label>
+                            <select asp-for="Input.Status" class="form-select bg-dark text-white border-secondary" asp-items="Html.GetEnumSelectList<TradinProJournal.Models.TradeStatus>()"></select>
+                            <span asp-validation-for="Input.Status" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-3">
+                            <label asp-for="Input.EntryPrice" class="form-label text-muted small">Entry Price</label>
+                            <input asp-for="Input.EntryPrice" type="number" step="any" class="form-control bg-dark text-white border-secondary" required />
+                            <span asp-validation-for="Input.EntryPrice" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="Input.ExitPrice" class="form-label text-muted small">Exit Price (Optional)</label>
+                            <input asp-for="Input.ExitPrice" type="number" step="any" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Input.ExitPrice" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="Input.Quantity" class="form-label text-muted small">Quantity / Lots</label>
+                            <input asp-for="Input.Quantity" type="number" step="any" class="form-control bg-dark text-white border-secondary" required />
+                            <span asp-validation-for="Input.Quantity" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="Input.Commission" class="form-label text-muted small">Commission / Fees</label>
+                            <input asp-for="Input.Commission" type="number" step="any" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Input.Commission" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Input.EntryDate" class="form-label text-muted small">Entry Date & Time</label>
+                            <input asp-for="Input.EntryDate" type="datetime-local" class="form-control bg-dark text-white border-secondary" required />
+                            <span asp-validation-for="Input.EntryDate" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Input.ExitDate" class="form-label text-muted small">Exit Date & Time (Optional)</label>
+                            <input asp-for="Input.ExitDate" type="datetime-local" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Input.ExitDate" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <!-- Strategy & Setup -->
+                    <h5 class="fw-bold mb-3 border-bottom border-secondary border-opacity-25 pb-2 text-white pt-2">
+                        <i class="bi bi-tag me-2 text-primary"></i>Strategy & Psychology
+                    </h5>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="Input.Strategy" class="form-label text-muted small">Strategy</label>
+                            <input asp-for="Input.Strategy" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Input.Strategy" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Input.Setup" class="form-label text-muted small">Setup</label>
+                            <input asp-for="Input.Setup" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Input.Setup" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Input.Emotion" class="form-label text-muted small">Emotional State</label>
+                            <input asp-for="Input.Emotion" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Input.Emotion" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <!-- Notes & Attachments -->
+                    <h5 class="fw-bold mb-3 border-bottom border-secondary border-opacity-25 pb-2 text-white pt-2">
+                        <i class="bi bi-journal-text me-2 text-primary"></i>Journal Notes & Screenshot
+                    </h5>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Notes" class="form-label text-muted small">Notes & Review</label>
+                        <textarea asp-for="Input.Notes" rows="4" class="form-control bg-dark text-white border-secondary"></textarea>
+                        <span asp-validation-for="Input.Notes" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Input.Screenshot" class="form-label text-muted small">Update Chart Screenshot</label>
+                            <input asp-for="Input.Screenshot" type="file" accept="image/*" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Input.Screenshot" class="text-danger small"></span>
+                            @if (!string.IsNullOrEmpty(Model.Input.ExistingScreenshotUrl))
+                            {
+                                <div class="mt-2">
+                                    <a href="@Model.Input.ExistingScreenshotUrl" target="_blank" class="small text-primary text-decoration-none">
+                                        <i class="bi bi-image me-1"></i>View Current Screenshot
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Input.TagNames" class="form-label text-muted small">Tags (comma separated)</label>
+                            <input asp-for="Input.TagNames" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Input.TagNames" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="/Trades/Index" class="btn btn-outline-secondary px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary fw-bold px-4">
+                            <i class="bi bi-check-lg me-2"></i>Update Trade
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

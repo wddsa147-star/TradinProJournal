@@ -1,146 +1,64 @@
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-
-using TradinProJournal.Data;
 using TradinProJournal.Models;
-
+using TradinProJournal.Services;
 
 namespace TradinProJournal.Pages.Trades
 {
     [Authorize]
     public class DeleteModel : PageModel
     {
-
-        private readonly ApplicationDbContext _context;
+        private readonly ITradeService _tradeService;
         private readonly UserManager<ApplicationUser> _userManager;
 
-
-
-        public DeleteModel(
-            ApplicationDbContext context,
-            UserManager<ApplicationUser> userManager)
+        public DeleteModel(ITradeService tradeService, UserManager<ApplicationUser> userManager)
         {
-            _context = context;
+            _tradeService = tradeService;
             _userManager = userManager;
         }
 
-
-
-        public Trade Trade { get; set; } = new();
-
-
-
-
-        // =====================================
-        // LOAD DELETE PAGE
-        // =====================================
+        [BindProperty]
+        public Trade Trade { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int id)
         {
-
-            var user =
-                await _userManager.GetUserAsync(User);
-
-
-
-            if(user == null)
+            var userId = _userManager.GetUserId(User);
+            if (string.IsNullOrEmpty(userId))
             {
                 return Challenge();
             }
 
-
-
-            Trade =
-                await _context.Trades
-                .FirstOrDefaultAsync(t =>
-                    t.Id == id &&
-                    t.UserId == user.Id &&
-                    !t.IsDeleted);
-
-
-
-            if(Trade == null)
+            var trade = await _tradeService.GetTradeByIdAsync(id, userId);
+            if (trade == null)
             {
                 return NotFound();
             }
 
-
-
+            Trade = trade;
             return Page();
-
         }
-
-
-
-
-
-        // =====================================
-        // DELETE
-        // =====================================
 
         public async Task<IActionResult> OnPostAsync(int id)
         {
-
-            var user =
-                await _userManager.GetUserAsync(User);
-
-
-
-            if(user == null)
+            var userId = _userManager.GetUserId(User);
+            if (string.IsNullOrEmpty(userId))
             {
                 return Challenge();
             }
 
-
-
-
-            var trade =
-                await _context.Trades
-                .FirstOrDefaultAsync(t =>
-                    t.Id == id &&
-                    t.UserId == user.Id &&
-                    !t.IsDeleted);
-
-
-
-            if(trade == null)
+            var trade = await _tradeService.GetTradeByIdAsync(id, userId);
+            if (trade == null)
             {
                 return NotFound();
             }
 
+            await _tradeService.DeleteTradeAsync(id, userId);
 
-
-
-            // Soft delete only this trade
-
-            trade.IsDeleted = true;
-
-            trade.DeletedAt =
-                DateTime.UtcNow;
-
-
-            trade.UpdatedAt =
-                DateTime.UtcNow;
-
-
-
-
-            await _context.SaveChangesAsync();
-
-
-
-            TempData["Success"] =
-                "Trade deleted successfully.";
-
-
-
-            return RedirectToPage(
-                "/Trades/TradeHistory");
-
+            TempData["SuccessMessage"] = "Trade deleted successfully.";
+            return RedirectToPage("./Index");
         }
-
     }
 }

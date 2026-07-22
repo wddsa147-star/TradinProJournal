@@ -1,94 +1,183 @@
 ﻿@page
-@model IndexModel
-
+@model TradinProJournal.Pages.IndexModel
 @{
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="container mt-5">
-
-    <div class="text-center">
-
-        <h1 class="display-4 fw-bold">
-            📈 TradinPro Journal
-        </h1>
-
-        <p class="lead">
-            Professional Forex & Indices Trading Journal
-        </p>
-
-        <hr />
-
+<div class="container-fluid p-0">
+    <!-- Dashboard Header -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h4 class="fw-bold m-0 text-white"><i class="bi bi-speedometer2 me-2 text-primary"></i>Trading Dashboard</h4>
+            <span class="small text-muted">Overview of your trading performance, equity growth, and recent executions.</span>
+        </div>
+        <div>
+            <a href="/Trades/Create" class="btn btn-primary fw-bold">
+                <i class="bi bi-plus-circle me-2"></i>Log New Trade
+            </a>
+        </div>
     </div>
 
-    <div class="row mt-5">
-
-        <div class="col-md-4 mb-3">
-
-            <div class="card shadow">
-
-                <div class="card-body text-center">
-
-                    <h3>📊 Dashboard</h3>
-
-                    <p>
-                        View your trading statistics and performance.
-                    </p>
-
-                    <a asp-page="/Dashboard" class="btn btn-primary">
-                        Open Dashboard
-                    </a>
-
-                </div>
-
+    <!-- Core Metrics Overview Grid -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card glass-card h-100 p-3">
+                <span class="text-muted small mb-1">Total Net PnL</span>
+                <h3 class="fw-bold mb-0 @(Model.Metrics.TotalNetPnL >= 0 ? "text-success" : "text-danger")">
+                    @(Model.Metrics.TotalNetPnL >= 0 ? "+" : "")$@Model.Metrics.TotalNetPnL.ToString("N2")
+                </h3>
             </div>
-
         </div>
-
-        <div class="col-md-4 mb-3">
-
-            <div class="card shadow">
-
-                <div class="card-body text-center">
-
-                    <h3>➕ Add Trade</h3>
-
-                    <p>
-                        Add a new Forex or Indices trade.
-                    </p>
-
-                    <a asp-page="/AddTrade" class="btn btn-success">
-                        Add Trade
-                    </a>
-
-                </div>
-
+        <div class="col-md-3">
+            <div class="card glass-card h-100 p-3">
+                <span class="text-muted small mb-1">Win Rate</span>
+                <h3 class="fw-bold mb-0 text-white">@Model.Metrics.WinRate.ToString("F1")%</h3>
+                <small class="text-muted mt-1">@Model.Metrics.WinningTrades Wins / @Model.Metrics.LosingTrades Losses</small>
             </div>
-
         </div>
-
-        <div class="col-md-4 mb-3">
-
-            <div class="card shadow">
-
-                <div class="card-body text-center">
-
-                    <h3>📋 Trade History</h3>
-
-                    <p>
-                        View all saved trades.
-                    </p>
-
-                    <a asp-page="/TradeHistory" class="btn btn-dark">
-                        View History
-                    </a>
-
-                </div>
-
+        <div class="col-md-3">
+            <div class="card glass-card h-100 p-3">
+                <span class="text-muted small mb-1">Profit Factor</span>
+                <h3 class="fw-bold mb-0 text-white">@Model.Metrics.ProfitFactor.ToString("F2")</h3>
             </div>
-
         </div>
-
+        <div class="col-md-3">
+            <div class="card glass-card h-100 p-3">
+                <span class="text-muted small mb-1">Total Trades Executed</span>
+                <h3 class="fw-bold mb-0 text-white">@Model.Metrics.TotalTrades</h3>
+            </div>
+        </div>
     </div>
 
+    <!-- Equity Curve Chart -->
+    <div class="row g-3 mb-4">
+        <div class="col-12">
+            <div class="card glass-card p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="fw-bold m-0 text-white"><i class="bi bi-activity me-2 text-primary"></i>Equity Growth Curve</h5>
+                    <a href="/Analytics/Index" class="text-decoration-none small text-primary">View Full Analytics <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+                <div style="height: 320px; position: relative;">
+                    <canvas id="dashboardEquityChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Trades Table -->
+    <div class="row g-3">
+        <div class="col-12">
+            <div class="card glass-card p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="fw-bold m-0 text-white"><i class="bi bi-clock-history me-2 text-primary"></i>Recent Trade Executions</h5>
+                    <a href="/Trades/Index" class="text-decoration-none small text-primary">View All Journal Entries <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+
+                @if (Model.RecentTrades == null || !Model.RecentTrades.Any())
+                {
+                    <div class="text-center py-4">
+                        <p class="text-muted mb-2">No trades logged yet.</p>
+                        <a href="/Trades/Create" class="btn btn-sm btn-outline-primary">Log First Trade</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Symbol</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Entry Date</th>
+                                    <th>Entry / Exit</th>
+                                    <th class="text-end">Net PnL</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var trade in Model.RecentTrades)
+                                {
+                                    <tr>
+                                        <td class="text-muted small">#@trade.Id</td>
+                                        <td class="fw-bold text-primary">@trade.Symbol</td>
+                                        <td>
+                                            <span class="badge @(trade.Type == TradinProJournal.Models.TradeType.Buy ? "bg-success" : "bg-danger")">
+                                                @trade.Type
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge @(trade.Status == TradinProJournal.Models.TradeStatus.Win ? "bg-success" : trade.Status == TradinProJournal.Models.TradeStatus.Loss ? "bg-danger" : "bg-secondary")">
+                                                @trade.Status
+                                            </span>
+                                        </td>
+                                        <td class="small text-muted">@trade.EntryDate.ToString("yyyy-MM-dd HH:mm")</td>
+                                        <td>
+                                            <div class="small">$@trade.EntryPrice.ToString("N2")</div>
+                                            <div class="small text-muted">@(trade.ExitPrice.HasValue ? $"${trade.ExitPrice.Value:N2}" : "Active")</div>
+                                        </td>
+                                        <td class="text-end @(trade.NetPnL >= 0 ? "text-success fw-bold" : "text-danger fw-bold")">
+                                            @(trade.NetPnL >= 0 ? "+" : "")$@trade.NetPnL.ToString("N2")
+                                        </td>
+                                        <td class="text-end">
+                                            <a href="/Trades/Details?id=@trade.Id" class="btn btn-sm btn-outline-info" title="View Details">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const equityData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.EquityCurve));
+            
+            const labels = equityData.map(p => new Date(p.Date).toLocaleDateString());
+            const equityValues = equityData.map(p => p.Equity);
+
+            const ctx = document.getElementById('dashboardEquityChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Equity ($)',
+                        data: equityValues,
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.15)',
+                        fill: true,
+                        tension: 0.2,
+                        pointRadius: 2,
+                        pointHoverRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

@@ -1,156 +1,103 @@
+using System;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-using TradinProJournal.Data;
 using TradinProJournal.Models;
 
 namespace TradinProJournal.Pages.Settings
 {
+    [Authorize]
     public class IndexModel : PageModel
     {
-        private readonly ApplicationDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly SignInManager<ApplicationUser> _signInManager;
 
-
-        public IndexModel(
-            ApplicationDbContext context,
-            UserManager<ApplicationUser> userManager)
+        public IndexModel(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
         {
-            _context = context;
             _userManager = userManager;
+            _signInManager = signInManager;
         }
 
+        [BindProperty]
+        public InputModel Input { get; set; } = new();
 
-        // Used by Settings.cshtml
-        public string? UserName { get; set; }
+        [TempData]
+        public string StatusMessage { get; set; } = string.Empty;
 
-        public string? Email { get; set; }
+        public class InputModel
+        {
+            [BindProperty]
+            public string DisplayName { get; set; } = string.Empty;
 
+            [BindProperty]
+            public string Email { get; set; } = string.Empty;
 
-        public UserSettings Settings { get; set; } = new UserSettings();
+            [BindProperty]
+            public string CurrentPassword { get; set; } = string.Empty;
 
-
+            [BindProperty]
+            public string NewPassword { get; set; } = string.Empty;
+        }
 
         public async Task<IActionResult> OnGetAsync()
         {
-            var user =
-                await _userManager.GetUserAsync(User);
-
-
+            var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return Challenge();
+                return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
             }
 
-
-            UserName = user.UserName;
-
-            Email = user.Email;
-
-
-
-            var settings =
-                await _context.UserSettings
-                .FirstOrDefaultAsync(x =>
-                    x.UserId == user.Id);
-
-
-
-            if (settings == null)
+            Input = new InputModel
             {
-                settings = new UserSettings
-                {
-                    UserId = user.Id,
-
-                    AutoBackup = false,
-
-                    AutoCalculateRisk = true,
-
-                    BackupFrequencyDays = 7,
-
-                    CompactView = false,
-
-                    CreatedAt = DateTime.UtcNow
-                };
-
-
-                _context.UserSettings.Add(settings);
-
-                await _context.SaveChangesAsync();
-            }
-
-
-
-            Settings = settings;
-
+                DisplayName = user.DisplayName,
+                Email = user.Email ?? string.Empty
+            };
 
             return Page();
         }
 
-
-
         public async Task<IActionResult> OnPostAsync()
         {
-
-            var user =
-                await _userManager.GetUserAsync(User);
-
-
-
+            var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return Challenge();
+                return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
             }
 
-
-
-            var settings =
-                await _context.UserSettings
-                .FirstOrDefaultAsync(x =>
-                    x.UserId == user.Id);
-
-
-
-            if (settings == null)
+            if (!ModelState.IsValid)
             {
-                settings = new UserSettings
+                return Page();
+            }
+
+            if (user.DisplayName != Input.DisplayName)
+            {
+                user.DisplayName = Input.DisplayName;
+                var updateResult = await _userManager.UpdateAsync(user);
+                if (!updateResult.Succeeded)
                 {
-                    UserId = user.Id
-                };
-
-
-                _context.UserSettings.Add(settings);
+                    StatusMessage = "Unexpected error when trying to update profile.";
+                    return RedirectToPage();
+                }
             }
 
-
-
-            settings.AutoBackup =
-                Request.Form["Settings.AutoBackup"].Count > 0;
-
-
-            settings.AutoCalculateRisk =
-                Request.Form["Settings.AutoCalculateRisk"].Count > 0;
-
-
-            settings.CompactView =
-                Request.Form["Settings.CompactView"].Count > 0;
-
-
-
-            if (int.TryParse(
-                Request.Form["Settings.BackupFrequencyDays"],
-                out int days))
+            if (!string.IsNullOrEmpty(Input.NewPassword) && !string.IsNullOrEmpty(Input.CurrentPassword))
             {
-                settings.BackupFrequencyDays = days;
+                var changePasswordResult = await _userManager.ChangePasswordAsync(user, Input.CurrentPassword, Input.NewPassword);
+                if (!changePasswordResult.Succeeded)
+                {
+                    foreach (var error in changePasswordResult.Errors)
+                    {
+                        ModelState.AddModelError(string.Empty, error.Description);
+                    }
+                    return Page();
+                }
+
+                await _signInManager.RefreshSignInAsync(user);
             }
 
-
-
-            await _context.SaveChangesAsync();
-
-
-
+            StatusMessage = "Your profile has been updated successfully.";
             return RedirectToPage();
         }
     }

@@ -1,792 +1,133 @@
 @page
 @model TradinProJournal.Pages.Analytics.IndexModel
-
 @{
-    ViewData["Title"] = "Analytics";
+    ViewData["Title"] = "Performance Analytics";
 }
 
-
-<div class="container-fluid">
-
-
-    <!-- HEADER -->
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-
-
+<div class="container-fluid p-0">
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
         <div>
-
-            <h2>
-
-                <i class="bi bi-bar-chart-line"></i>
-
-                Trading Analytics
-
-            </h2>
-
-
-            <p class="text-muted">
-
-                Analyze your trading performance and statistics
-
-            </p>
-
-
+            <h4 class="fw-bold m-0 text-white"><i class="bi bi-graph-up me-2 text-primary"></i>Performance Analytics</h4>
+            <span class="small text-muted">Deep dive into your trading performance metrics, win rates, and profitability.</span>
         </div>
-
-
+        <div>
+            <a href="/Trades/Index" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-journal-richtext me-1"></i>View Journal
+            </a>
+        </div>
     </div>
 
-
-
-
-
-    <!-- SUMMARY CARDS -->
-
-
+    <!-- Top Metric Cards -->
     <div class="row g-3 mb-4">
-
-
-        <div class="col-md-3">
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-body">
-
-
-                    <h6 class="text-muted">
-
-                        Total Trades
-
-                    </h6>
-
-
-                    <h2>
-
-                        @Model.TotalTrades
-
-                    </h2>
-
-
+        <div class="col-xl-3 col-md-6">
+            <div class="card glass-card p-3 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted small d-block">Total Net PnL</span>
+                        <h3 class="fw-bold m-0 @(Model.TotalNetPnL >= 0 ? "text-success" : "text-danger")">
+                            @(Model.TotalNetPnL >= 0 ? "+" : "")$@Model.TotalNetPnL.ToString("N2")
+                        </h3>
+                    </div>
+                    <div class="fs-1 text-primary opacity-25">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
                 </div>
-
-
             </div>
-
-
         </div>
 
-
-
-
-
-        <div class="col-md-3">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-body">
-
-
-                    <h6 class="text-muted">
-
-                        Win Rate
-
-                    </h6>
-
-
-                    <h2 class="text-success">
-
-                        @Model.WinRate %
-
-                    </h2>
-
-
+        <div class="col-xl-3 col-md-6">
+            <div class="card glass-card p-3 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted small d-block">Win Rate</span>
+                        <h3 class="fw-bold m-0 text-white">@Model.WinRate.ToString("N1")%</h3>
+                        <span class="small text-muted">@Model.WinningTrades / @Model.TotalTrades Wins</span>
+                    </div>
+                    <div class="fs-1 text-success opacity-25">
+                        <i class="bi bi-trophy"></i>
+                    </div>
                 </div>
-
-
             </div>
-
-
         </div>
 
-
-
-
-
-        <div class="col-md-3">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-body">
-
-
-                    <h6 class="text-muted">
-
-                        Total P/L
-
-                    </h6>
-
-
-                    <h2 class="@Model.GetProfitClass(Model.TotalProfitLoss)">
-
-
-                        @Model.TotalProfitLoss
-
-
-                    </h2>
-
-
+        <div class="col-xl-3 col-md-6">
+            <div class="card glass-card p-3 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted small d-block">Profit Factor</span>
+                        <h3 class="fw-bold m-0 text-white">@Model.ProfitFactor.ToString("N2")</h3>
+                    </div>
+                    <div class="fs-1 text-info opacity-25">
+                        <i class="bi bi-pie-chart"></i>
+                    </div>
                 </div>
-
-
             </div>
-
-
         </div>
 
-
-
-
-
-        <div class="col-md-3">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-body">
-
-
-                    <h6 class="text-muted">
-
-                        Profit Factor
-
-                    </h6>
-
-
-                    <h2>
-
-                        @Model.ProfitFactor
-
-                    </h2>
-
-
+        <div class="col-xl-3 col-md-6">
+            <div class="card glass-card p-3 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted small d-block">Total Executions</span>
+                        <h3 class="fw-bold m-0 text-white">@Model.TotalTrades</h3>
+                    </div>
+                    <div class="fs-1 text-warning opacity-25">
+                        <i class="bi bi-activity"></i>
+                    </div>
                 </div>
-
-
             </div>
-
-
         </div>
-
-
-    </div>
-    <!-- ADVANCED STATISTICS -->
-
-
-    <div class="row g-3 mb-4">
-
-
-        <div class="col-md-3">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-body">
-
-
-                    <h6 class="text-muted">
-
-                        Average Win
-
-                    </h6>
-
-
-                    <h4 class="text-success">
-
-                        @Model.AverageWin
-
-                    </h4>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-
-
-
-        <div class="col-md-3">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-body">
-
-
-                    <h6 class="text-muted">
-
-                        Average Loss
-
-                    </h6>
-
-
-                    <h4 class="text-danger">
-
-                        @Model.AverageLoss
-
-                    </h4>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-
-
-
-        <div class="col-md-3">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-body">
-
-
-                    <h6 class="text-muted">
-
-                        Expectancy
-
-                    </h6>
-
-
-                    <h4 class="@Model.GetProfitClass(Model.Expectancy)">
-
-
-                        @Model.Expectancy
-
-
-                    </h4>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-
-
-
-        <div class="col-md-3">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-body">
-
-
-                    <h6 class="text-muted">
-
-                        Maximum Drawdown
-
-                    </h6>
-
-
-                    <h4 class="text-danger">
-
-                        @Model.MaxDrawdown
-
-                    </h4>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
     </div>
 
-
-
-
-
-    <!-- EQUITY CURVE -->
-
-
-    <div class="card shadow-sm mb-4">
-
-
-        <div class="card-header">
-
-
-            <h5 class="mb-0">
-
-
-                <i class="bi bi-graph-up-arrow"></i>
-
-                Equity Curve
-
-
-            </h5>
-
-
+    <!-- Detailed Statistics Grid -->
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card glass-card p-4 h-100">
+                <h5 class="fw-bold mb-3 text-white border-bottom border-secondary border-opacity-25 pb-2">
+                    <i class="bi bi-bar-chart-line me-2 text-primary"></i>Trade Breakdown
+                </h5>
+                <ul class="list-group list-group-flush bg-transparent">
+                    <li class="list-group-item bg-transparent text-white d-flex justify-content-between align-items-center border-secondary border-opacity-25 py-3">
+                        <span class="text-muted"><i class="bi bi-check-circle text-success me-2"></i>Winning Trades</span>
+                        <span class="fw-bold text-success">@Model.WinningTrades</span>
+                    </li>
+                    <li class="list-group-item bg-transparent text-white d-flex justify-content-between align-items-center border-secondary border-opacity-25 py-3">
+                        <span class="text-muted"><i class="bi bi-x-circle text-danger me-2"></i>Losing Trades</span>
+                        <span class="fw-bold text-danger">@Model.LosingTrades</span>
+                    </li>
+                    <li class="list-group-item bg-transparent text-white d-flex justify-content-between align-items-center border-secondary border-opacity-25 py-3">
+                        <span class="text-muted"><i class="bi bi-arrow-up-right text-success me-2"></i>Average Winning Trade</span>
+                        <span class="fw-bold text-success">+$@Model.AverageWin.ToString("N2")</span>
+                    </li>
+                    <li class="list-group-item bg-transparent text-white d-flex justify-content-between align-items-center border-secondary border-opacity-25 py-3">
+                        <span class="text-muted"><i class="bi bi-arrow-down-right text-danger me-2"></i>Average Losing Trade</span>
+                        <span class="fw-bold text-danger">-$@Model.AverageLoss.ToString("N2")</span>
+                    </li>
+                </ul>
+            </div>
         </div>
-
-
-
-        <div class="card-body">
-
-
-            <canvas id="equityChart"
-                    height="100">
-            </canvas>
-
-
-        </div>
-
-
-    </div>
-    <!-- MONTHLY PERFORMANCE -->
-
-
-    <div class="row g-4 mb-4">
-
 
         <div class="col-lg-6">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-header">
-
-
-                    <h5 class="mb-0">
-
-                        <i class="bi bi-calendar3"></i>
-
-                        Monthly Performance
-
-                    </h5>
-
-
-                </div>
-
-
-
-                <div class="card-body">
-
-
-                    <canvas id="monthlyChart"
-                            height="220">
-                    </canvas>
-
-
-                </div>
-
-
+            <div class="card glass-card p-4 h-100">
+                <h5 class="fw-bold mb-3 text-white border-bottom border-secondary border-opacity-25 pb-2">
+                    <i class="bi bi-speedometer me-2 text-primary"></i>Extreme Performances
+                </h5>
+                <ul class="list-group list-group-flush bg-transparent">
+                    <li class="list-group-item bg-transparent text-white d-flex justify-content-between align-items-center border-secondary border-opacity-25 py-3">
+                        <span class="text-muted"><i class="bi bi-award text-success me-2"></i>Largest Winning Trade</span>
+                        <span class="fw-bold text-success">+$@Model.MaxWin.ToString("N2")</span>
+                    </li>
+                    <li class="list-group-item bg-transparent text-white d-flex justify-content-between align-items-center border-secondary border-opacity-25 py-3">
+                        <span class="text-muted"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Largest Losing Trade</span>
+                        <span class="fw-bold text-danger">-$@Math.Abs(Model.MaxLoss).ToString("N2")</span>
+                    </li>
+                    <li class="list-group-item bg-transparent text-white d-flex justify-content-between align-items-center border-secondary border-opacity-25 py-3">
+                        <span class="text-muted"><i class="bi bi-shield-check text-info me-2"></i>Expectancy per Trade</span>
+                        <span class="fw-bold text-white">@(Model.TotalTrades > 0 ? (Model.TotalNetPnL / Model.TotalTrades).ToString("N2") : "0.00")</span>
+                    </li>
+                </ul>
             </div>
-
-
         </div>
-
-
-
-
-
-        <!-- STRATEGY PERFORMANCE -->
-
-
-        <div class="col-lg-6">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-header">
-
-
-                    <h5 class="mb-0">
-
-                        <i class="bi bi-bullseye"></i>
-
-                        Strategy Performance
-
-                    </h5>
-
-
-                </div>
-
-
-
-                <div class="card-body">
-
-
-                    <canvas id="strategyChart"
-                            height="220">
-                    </canvas>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-    </div>
-
-
-
-
-
-    <!-- TRADE RESULT SUMMARY -->
-
-
-    <div class="row g-4 mb-4">
-
-
-        <div class="col-md-6">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-body text-center">
-
-
-                    <h6 class="text-muted">
-
-                        Winning Trades
-
-                    </h6>
-
-
-                    <h1 class="text-success">
-
-                        @Model.WinningTrades
-
-                    </h1>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-
-
-
-        <div class="col-md-6">
-
-
-            <div class="card shadow-sm">
-
-
-                <div class="card-body text-center">
-
-
-                    <h6 class="text-muted">
-
-                        Losing Trades
-
-                    </h6>
-
-
-                    <h1 class="text-danger">
-
-                        @Model.LosingTrades
-
-                    </h1>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
     </div>
 </div>
-
-
-
-@section Scripts
-{
-
-    <!-- Chart.js -->
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-
-
-    <script>
-
-
-        // =====================================
-        // EQUITY CURVE
-        // =====================================
-
-
-        const equityLabels =
-            @Html.Raw(
-                System.Text.Json.JsonSerializer.Serialize(
-                    Model.EquityLabels
-                )
-            );
-
-
-        const equityValues =
-            @Html.Raw(
-                System.Text.Json.JsonSerializer.Serialize(
-                    Model.EquityValues
-                )
-            );
-
-
-
-        new Chart(
-            document.getElementById(
-                "equityChart"
-            ),
-            {
-
-                type: "line",
-
-                data:
-                {
-
-                    labels: equityLabels,
-
-                    datasets:
-                    [
-                        {
-
-                            label:
-                                "Balance",
-
-                            data:
-                                equityValues,
-
-                            tension:
-                                0.3
-
-                        }
-                    ]
-
-                },
-
-
-                options:
-                {
-
-                    responsive:
-                        true,
-
-
-                    plugins:
-                    {
-
-                        legend:
-                        {
-
-                            display:
-                                true
-
-                        }
-
-                    }
-
-                }
-
-            });
-
-
-
-
-
-
-        // =====================================
-        // MONTHLY PERFORMANCE
-        // =====================================
-
-
-        const monthlyLabels =
-            @Html.Raw(
-                System.Text.Json.JsonSerializer.Serialize(
-                    Model.MonthlyLabels
-                )
-            );
-
-
-
-        const monthlyValues =
-            @Html.Raw(
-                System.Text.Json.JsonSerializer.Serialize(
-                    Model.MonthlyProfit
-                )
-            );
-
-
-
-        new Chart(
-            document.getElementById(
-                "monthlyChart"
-            ),
-            {
-
-                type: "bar",
-
-
-                data:
-                {
-
-                    labels:
-                        monthlyLabels,
-
-
-                    datasets:
-                    [
-
-                        {
-
-                            label:
-                                "Monthly P/L",
-
-
-                            data:
-                                monthlyValues
-
-                        }
-
-                    ]
-
-                },
-
-
-                options:
-                {
-
-                    responsive:
-                        true
-
-                }
-
-            });
-
-
-
-
-
-
-
-        // =====================================
-        // STRATEGY PERFORMANCE
-        // =====================================
-
-
-        const strategyLabels =
-            @Html.Raw(
-                System.Text.Json.JsonSerializer.Serialize(
-                    Model.StrategyLabels
-                )
-            );
-
-
-
-        const strategyValues =
-            @Html.Raw(
-                System.Text.Json.JsonSerializer.Serialize(
-                    Model.StrategyProfit
-                )
-            );
-
-
-
-        new Chart(
-            document.getElementById(
-                "strategyChart"
-            ),
-            {
-
-                type:
-                    "doughnut",
-
-
-                data:
-                {
-
-                    labels:
-                        strategyLabels,
-
-
-                    datasets:
-                    [
-
-                        {
-
-                            label:
-                                "Strategy",
-
-
-                            data:
-                                strategyValues
-
-                        }
-
-                    ]
-
-                },
-
-
-                options:
-                {
-
-                    responsive:
-                        true
-
-                }
-
-            });
-
-
-
-    </script>
-
-}
